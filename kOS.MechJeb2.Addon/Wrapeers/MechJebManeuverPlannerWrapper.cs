@@ -44,6 +44,7 @@ namespace kOS.MechJeb2.Addon.Wrapeers
 
         partial void InitializeBasicSuffixes();
         partial void InitializeOrbitalSuffixes();
+        partial void InitializeRendezvousSuffixes();
 
         protected override void InitializeSuffixes()
         {
@@ -51,6 +52,7 @@ namespace kOS.MechJeb2.Addon.Wrapeers
             AddSuffix("OPERATIONIDS", new NoArgsSuffix<ListValue>(() => OperationNames(true), "Stable native operation class identifiers; OPERATIONS contains localized display names."));
             InitializeBasicSuffixes();
             InitializeOrbitalSuffixes();
+            InitializeRendezvousSuffixes();
         }
 
         private ListValue OperationNames(bool identifiers)
