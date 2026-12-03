@@ -41,6 +41,9 @@
     <Compile Include="Wrapeers\MechJebSmartAssWrapper.cs" />
     <Compile Include="Utils\AscentAutopilotControl.cs" />
     <Compile Include="Wrapeers\MechJebPsgWrapper.cs" />
+    <Compile Include="Wrapeers\MechJebStageStatsWrapper.cs" />
+    <Compile Include="Wrapeers\FuelStatsValue.cs" />
+    <Compile Include="Wrapeers\FuelStatsPairValue.cs" />
     <Compile Include="Utils\VesselUtils.cs" />
     <Compile Include="Wrapeers\BaseWrapper.cs" />
     <Compile Include="Wrapeers\MechJebAscentWrapper.cs" />

@@ -19,6 +19,7 @@ namespace kOS.MechJeb2.Addon
                 { WrapperTypes.Info, new MechJebInfoItemsWrapper() },
                 { WrapperTypes.Planner, new MechJebManeuverPlannerWrapper() },
                 { WrapperTypes.Node, new MechJebNodeExecutorWrapper() },
+                { WrapperTypes.StageStats, new MechJebStageStatsWrapper() },
                 { WrapperTypes.SmartAss, new MechJebSmartAssWrapper(() => BaseWrapper.CurrentCore) },
             };
             _wrappers.Add(WrapperTypes.Psg,
@@ -47,6 +48,7 @@ namespace kOS.MechJeb2.Addon
         }
 
         public MechJebSmartAssWrapper SmartAss => GetWrapper<MechJebSmartAssWrapper>(WrapperTypes.SmartAss);
+        public MechJebStageStatsWrapper StageStats => GetWrapper<MechJebStageStatsWrapper>(WrapperTypes.StageStats);
         public MechJebPsgWrapper Psg => GetWrapper<MechJebPsgWrapper>(WrapperTypes.Psg);
 
         public MechJebCoreWrapper Core => GetWrapper<MechJebCoreWrapper>(WrapperTypes.Core);
@@ -66,6 +68,7 @@ namespace kOS.MechJeb2.Addon
         Planner,
         Node,
         Psg,
-        SmartAss
+        SmartAss,
+        StageStats
     }
 }
