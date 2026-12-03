@@ -170,6 +170,10 @@ public static class Issue15Tests
         Reject(() => DeltaV(info), "failed empty results never reach the zero comparison");
         second.StageStats.Publish(106, 1100, 1000);
         Check(Ready(info) && DeltaV(info) == 1100, "successful publication recovers after failure");
+        second.StageStats.Now = -50;
+        Check(!Ready(info), "signed universal-time rewind rejects the old future");
+        second.StageStats.Publish(-49, 1200, 1100);
+        Check(Ready(info) && DeltaV(info) == 1200, "finite negative universal times retain valid ordering");
         second.StageStats.Now = double.NaN;
         Reject(() => Ready(info), "invalid flight time fails explicitly");
         second.StageStats = null;

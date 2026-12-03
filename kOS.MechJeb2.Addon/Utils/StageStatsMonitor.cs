@@ -107,7 +107,7 @@ namespace kOS.MechJeb2.Addon.Utils
 
             internal void Observe(StageStatsContext context, object module, bool refresh)
             {
-                if (context == null || context.Vessel == null || !Finite(context.Time) || context.Time < 0)
+                if (context == null || context.Vessel == null || !Finite(context.Time))
                     throw new KOSException("A valid vessel, stage and universal time are required for stage-statistics freshness.");
                 var dirty = RuntimeBinding.Read<bool>(module, "_vesselModified");
                 if (refresh || !_initialized || !ReferenceEquals(context.Vessel, _vessel) || context.Stage != _stage ||
