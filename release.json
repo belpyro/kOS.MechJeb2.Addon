@@ -80,6 +80,10 @@
     {
       "source": "Examples/StageDeltaV.ks",
       "destination": "GameData/kOS.MechJeb2.Addon/Examples/StageDeltaV.ks"
+    },
+    {
+      "source": "docs/ReleaseNotes.md",
+      "destination": "GameData/kOS.MechJeb2.Addon/docs/ReleaseNotes.md"
     }
   ]
 }

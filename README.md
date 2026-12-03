@@ -57,6 +57,7 @@ For stage delta-v, first poll `ADDONS:MJ:INFO:STAGEDVREADY`. After intentional s
 - [Testing and local verification](docs/Testing.md)
 - [Build, GitHub Actions and CKAN packages](docs/Release.md)
 - [Changelog](CHANGELOG.md)
+- [Release Notes for 0.0.5](docs/ReleaseNotes.md)
 
 Suffix names and enum input names are case-insensitive. Use stable English enum identifiers, not translated GUI labels. Altitudes are metres, angles are degrees, and durations are seconds unless stated otherwise.
 

@@ -109,6 +109,21 @@ def validate_tag(manifest, tag):
     if tag != expected:
         raise ValueError(f"Release tag must match release.json exactly: expected {expected}")
 
+
+def read_release_notes(manifest):
+    notes_path = ROOT / "docs/ReleaseNotes.md"
+    if notes_path.is_symlink() or not notes_path.is_file():
+        raise ValueError("Checked-in docs/ReleaseNotes.md is required before publication")
+    notes = notes_path.read_text(encoding="utf-8")
+    expected_header = "# " + manifest["name"] + " " + manifest["version"]
+    if not notes.startswith(expected_header + "\n") or not notes[len(expected_header):].strip():
+        raise ValueError("Release Notes must contain a body and match the current name/version exactly")
+    return notes_path, notes
+
+
+def normalized_notes(notes):
+    return notes.replace("\r\n", "\n").strip()
+
 def find_release(repository, tag, attempts=1):
     # The tag endpoint only returns published releases; drafts need the release list.
     for attempt in range(attempts):
@@ -127,18 +142,12 @@ def find_release(repository, tag, attempts=1):
 def publish_release(tag):
     manifest = packager.load_manifest()
     validate_publish_context(manifest, tag, os.environ)
+    notes_path, notes = read_release_notes(manifest)
     paths = prepare_dependencies(read_json(ROOT / "ci.json"), {"ckan_schema", "netkan_schema"})
     verify_assets(manifest, paths)
     repository = manifest["repository"]
     assets = release_assets(manifest)
     release = find_release(repository, tag)
-    notes = manifest["description"] + "\n\nKSP: " + manifest["ksp_version"] + ". License: " + manifest["license"] + ".\n\n"
-    notes += "Install the GameData folder from the ZIP. Dependencies are installed separately.\n"
-    if manifest.get("depends"):
-        notes += "\nRequired dependencies:\n" + "".join("- " + item["name"] + (" " + item["version"] if "version" in item else "") + "\n" for item in manifest["depends"])
-    notes += "\nValidation: public KSP API compilation, managed PSG/SmartASS tests, installed-version kOS compilation, CKAN schemas and native install mapping. Live KSP flight behavior requires separate validation.\n"
-    notes_path = ROOT / "dist/release-notes.md"
-    notes_path.write_text(notes, encoding="utf-8")
     if release is None:
         execute(["gh", "release", "create", tag, *assets, "--repo", repository, "--verify-tag", "--draft",
                  "--title", manifest["name"] + " " + manifest["version"], "--notes-file", notes_path])
@@ -151,6 +160,8 @@ def publish_release(tag):
         execute(["gh", "release", "edit", tag, "--repo", repository, "--notes-file", notes_path])
     metadata_command = ["gh", "api", "repos/" + repository + "/releases/" + str(release["id"])]
     uploaded = json.loads(execute(metadata_command, capture=True, timeout=60).stdout)
+    if uploaded.get("tag_name") != tag or normalized_notes(uploaded.get("body") or "") != normalized_notes(notes):
+        raise ValueError("Uploaded release tag or Release Notes differ from the checked-in source")
     remote_assets = {asset["name"]: asset for asset in uploaded["assets"]}
     if set(remote_assets) != {asset.name for asset in assets}:
         raise ValueError("Uploaded release asset set does not match the verified build")
@@ -266,6 +277,7 @@ def resolve_toolchain(configuration):
 
 def check_pipeline():
     manifest = packager.load_manifest()
+    read_release_notes(manifest)
     configuration = read_json(ROOT / "ci.json")
     if os.environ.get("GITHUB_REF_TYPE") == "tag":
         validate_tag(manifest, os.environ.get("GITHUB_REF_NAME", ""))
