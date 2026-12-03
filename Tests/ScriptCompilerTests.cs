@@ -78,7 +78,7 @@ public static class ScriptCompilerTests
             }
         }
     }
-    private static Registry Scan(string gameData)
+    private static Registry Scan(string gameData, string bodyAliases = null)
     {
         var registry = new Registry();
         foreach (var path in Directory.GetFiles(gameData, "*.dll", SearchOption.AllDirectories).OrderBy(value => value, StringComparer.Ordinal))
@@ -110,10 +110,11 @@ public static class ScriptCompilerTests
         }
         // Planet packs create additional global body aliases. Read effective config names, not stock assumptions.
         var cache = Path.Combine(gameData, "ModuleManager.ConfigCache");
-        if (!File.Exists(cache)) throw new Exception("ModuleManager.ConfigCache is required for installed body aliases.");
+        if (!File.Exists(cache) && bodyAliases == null)
+            throw new Exception("ModuleManager.ConfigCache is required for installed body aliases; public-reference CI must supply an explicit body alias fixture.");
         var stack = new Stack<string>();
         var pending = "";
-        foreach (var line in File.ReadLines(cache))
+        foreach (var line in File.Exists(cache) ? File.ReadLines(cache) : Enumerable.Empty<string>())
         {
             var text = line.Trim();
             if (text.Length == 0 || text.StartsWith("//")) continue;
@@ -125,6 +126,12 @@ public static class ScriptCompilerTests
                 var name = text.Substring(text.IndexOf('=') + 1).Trim();
                 if (Identifier(name)) registry.Getters.Add(name);
             }
+        }
+        if (bodyAliases != null)
+        {
+            var names = Json.Deserialize<string[]>(File.ReadAllText(bodyAliases));
+            if (names.Length == 0 || names.Any(name => !Identifier(name))) throw new Exception("Invalid body alias fixture.");
+            registry.Getters.AddRange(names);
         }
         registry.Getters = registry.Getters.Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(value => value, StringComparer.OrdinalIgnoreCase).ToList();
         registry.Setters = registry.Setters.Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(value => value, StringComparer.OrdinalIgnoreCase).ToList();
@@ -205,7 +212,7 @@ public static class ScriptCompilerTests
         {
             if (arguments[0] == "--inventory")
             {
-                var registry = Scan(arguments[1]);
+                var registry = Scan(arguments[1], arguments.Length > 3 ? arguments[3] : null);
                 File.WriteAllText(arguments[2], Json.Serialize(registry));
                 Console.WriteLine("Installed registry: " + registry.Functions.Count + " functions, " + registry.Getters.Count + " getters, " + registry.Setters.Count + " setters; " + registry.BindingTypes.Count + " binding types.");
                 return 0;

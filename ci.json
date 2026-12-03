@@ -1,0 +1,57 @@
+{
+  "dotnet_sdk": "8.0.405",
+  "downloads": [
+    {
+      "name": "ksp",
+      "url": "https://raw.githubusercontent.com/KSPModdingLibs/KSPLibs/529db6956a70a9e4fc0591382ff0fe4f55d96010/KSP-1.12.5.zip",
+      "sha256": "144a73888645e4ec62af9cc0354d96a3b175bd694f2f463e5699ca391259b033",
+      "format": "zip",
+      "base": "KSP_x64_Data/Managed"
+    },
+    {
+      "name": "ckan_schema",
+      "url": "https://raw.githubusercontent.com/KSP-CKAN/CKAN/c0650d4502b1aa718d6cb1cf68fa7ec1d7fd678b/CKAN.schema",
+      "sha256": "fd7d387f9837abd1b941009301e08738c6d7f258d63e1c0eae1708af3dca7d0a",
+      "format": "file"
+    },
+    {
+      "name": "netkan_schema",
+      "url": "https://raw.githubusercontent.com/KSP-CKAN/CKAN/c0650d4502b1aa718d6cb1cf68fa7ec1d7fd678b/NetKAN.schema",
+      "sha256": "6ace4f972e553adc8f95c6b2bd2736fd9a2b546a0d72002f0670ece459efa68d",
+      "format": "file"
+    },
+    {
+      "name": "mechjeb",
+      "url": "https://github.com/MuMech/MechJeb2/releases/download/dev-2.16.0.0-2128/MechJeb2-dev-2.16.0.0-2128.zip",
+      "sha256": "1ce22659b9036a25677be01ea1900b10b2b3e2ae9e70fc9b2c217da8b8c17df4",
+      "format": "zip",
+      "base": "MechJeb2/Plugins"
+    },
+    {
+      "name": "kos",
+      "url": "https://github.com/KSP-KOS/KOS/releases/download/1.6.0.1/KOS-1.6.0.1.zip",
+      "sha256": "d61eb36652ff94e793e280d5afb49b22abe70451638ed0ac6d2850483d8a3574",
+      "format": "zip",
+      "base": "GameData/kOS/Plugins"
+    },
+    {
+      "name": "kspbuildtools",
+      "url": "https://api.nuget.org/v3-flatcontainer/kspbuildtools/0.0.5/kspbuildtools.0.0.5.nupkg",
+      "sha256": "a7e51d57ad8a24a7c4cf5f85380203558bca69d9e9bd7da2d4f726a834a6d415",
+      "format": "zip"
+    },
+    {
+      "name": "cecil",
+      "url": "https://api.nuget.org/v3-flatcontainer/mono.cecil/0.11.6/mono.cecil.0.11.6.nupkg",
+      "sha256": "d2a23832aaa948ba9a01acc42b5726e34c5f995958f1b30d45c0e7c70b3a72d5",
+      "format": "zip",
+      "base": "lib/net40"
+    },
+    {
+      "name": "ckan",
+      "url": "https://github.com/KSP-CKAN/CKAN/releases/download/v1.36.4/ckan.exe",
+      "sha256": "7748082cdfcf2dbb5f502261b18afc85003193894c60427d04b0ac7a8dfef7de",
+      "format": "file"
+    }
+  ]
+}

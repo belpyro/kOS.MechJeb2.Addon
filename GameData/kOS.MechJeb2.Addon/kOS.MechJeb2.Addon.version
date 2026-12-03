@@ -1,9 +1,15 @@
 {
   "NAME": "kOS.MechJeb2.Addon",
-  "VERSION": "0.0.3",
   "URL": "https://github.com/belpyro/kOS.MechJeb2.Addon/releases/latest/download/kOS.MechJeb2.Addon.version",
-  "DOWNLOAD": "https://github.com/belpyro/kOS.MechJeb2.Addon/releases/latest",
-  "KSP_VERSION": "1.12",
-  "KSP_VERSION_MIN": "1.8",
-  "KSP_VERSION_MAX": "1.12"
+  "DOWNLOAD": "https://github.com/belpyro/kOS.MechJeb2.Addon/releases/download/v0.1.0/kOS.MechJeb2.Addon-v0.1.0.zip",
+  "VERSION": {
+    "MAJOR": 0,
+    "MINOR": 1,
+    "PATCH": 0
+  },
+  "KSP_VERSION": {
+    "MAJOR": 1,
+    "MINOR": 12,
+    "PATCH": 5
+  }
 }

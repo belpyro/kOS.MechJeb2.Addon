@@ -6,9 +6,11 @@ This revision targets **KSP 1.12.5**, **kOS 1.6.0.1** and **MechJeb 2.16.0.0 Dev
 
 ## Installation
 
-Install kOS and the matching MechJeb version first. Place `kOS.MechJeb2.Addon.dll` under `GameData/kOS.MechJeb2.Addon/`. Keep one copy of the addon DLL. The vessel must have a running MechJeb core and a kOS processor. Technology and avionics requirements still apply.
+Install kOS and the matching MechJeb version first. Place `kOS.MechJeb2.Addon.dll` under `GameData/kOS.MechJeb2.Addon/Plugins/`. Keep one copy of the addon DLL. The vessel must have a running MechJeb core and a kOS processor. Technology and avionics requirements still apply.
 
-The PSG/SmartASS changes are currently in source. Use a release that explicitly includes them; the older v0.0.4 download does not provide this API.
+Version **0.1.0** is prepared for release with the PSG/SmartASS changes. Use a release that explicitly includes them; the older v0.0.4 download does not provide this API.
+
+For CKAN, enable the optional MechJeb development repository: `https://ksp.sarbian.com/ckan/MechJeb2-ci.tar.gz`. The package preserves the existing CKAN identifier `kOS-MechJeb2` and requires exactly `kOS` version `1:1.6.0.1` and `MechJeb2-dev` version `2.16.0.0-2128`. Dependencies are installed separately. For a manual upgrade, remove the old root-level addon DLL before extracting the new package.
 
 ## Quick start
 
@@ -47,6 +49,8 @@ This example reads status. [Examples/Status.ks](Examples/Status.ks) also guards 
 - [Existing wrappers and telemetry reference](docs/API.md)
 - [Compatibility changes and limitations](docs/Compatibility.md)
 - [Testing and local verification](docs/Testing.md)
+- [Build, GitHub Actions and CKAN packages](docs/Release.md)
+- [Changelog](CHANGELOG.md)
 
 Suffix names and enum input names are case-insensitive. Use stable English enum identifiers, not translated GUI labels. Altitudes are metres, angles are degrees, and durations are seconds unless stated otherwise.
 

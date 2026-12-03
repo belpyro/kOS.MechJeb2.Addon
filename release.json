@@ -1,0 +1,73 @@
+{
+  "identifier": "kOS-MechJeb2",
+  "folder": "kOS.MechJeb2.Addon",
+  "repository": "belpyro/kOS.MechJeb2.Addon",
+  "name": "kOS.MechJeb2.Addon",
+  "author": "belpyro",
+  "license": "MIT",
+  "ksp_version": "1.12.5",
+  "abstract": "Control MechJeb PSG ascent and SmartASS from kOS, with flight telemetry and maneuver tools.",
+  "description": "kOS integration for MechJeb PSG ascent guidance, SmartASS attitude control, flight telemetry and maneuver tools. Targets KSP 1.12.5, kOS 1.6.0.1 and MechJeb Dev #2128. Requires the optional MechJeb development CKAN repository: https://ksp.sarbian.com/ckan/MechJeb2-ci.tar.gz. The stable MechJeb release is not supported.",
+  "tags": [
+    "plugin",
+    "control",
+    "information"
+  ],
+  "plugins": [
+    "kOS.MechJeb2.Addon.dll"
+  ],
+  "depends": [
+    {
+      "name": "kOS",
+      "version": "1:1.6.0.1"
+    },
+    {
+      "name": "MechJeb2-dev",
+      "version": "2.16.0.0-2128"
+    }
+  ],
+  "documents": [
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "extra_files": [
+    {
+      "source": "docs/API.md",
+      "destination": "GameData/kOS.MechJeb2.Addon/docs/API.md"
+    },
+    {
+      "source": "docs/Compatibility.md",
+      "destination": "GameData/kOS.MechJeb2.Addon/docs/Compatibility.md"
+    },
+    {
+      "source": "docs/PSG.md",
+      "destination": "GameData/kOS.MechJeb2.Addon/docs/PSG.md"
+    },
+    {
+      "source": "docs/SmartASS.md",
+      "destination": "GameData/kOS.MechJeb2.Addon/docs/SmartASS.md"
+    },
+    {
+      "source": "docs/Testing.md",
+      "destination": "GameData/kOS.MechJeb2.Addon/docs/Testing.md"
+    },
+    {
+      "source": "Examples/PsgAscent.ks",
+      "destination": "GameData/kOS.MechJeb2.Addon/Examples/PsgAscent.ks"
+    },
+    {
+      "source": "Examples/SmartAss.ks",
+      "destination": "GameData/kOS.MechJeb2.Addon/Examples/SmartAss.ks"
+    },
+    {
+      "source": "Examples/Status.ks",
+      "destination": "GameData/kOS.MechJeb2.Addon/Examples/Status.ks"
+    },
+    {
+      "source": "docs/Release.md",
+      "destination": "GameData/kOS.MechJeb2.Addon/docs/Release.md"
+    }
+  ]
+}

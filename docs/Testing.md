@@ -36,7 +36,7 @@ Set `KSP_ROOT` to the game directory, `VERIFICATION_DIR` to an external output d
 
 The output directory must be outside the repository and game. The tool copies only the required private references there, compiles with warnings treated as errors, runs the suites and writes `validation.json`, `script-results.json`, an installed registry inventory and per-check logs. Its final hash check verifies that installed references did not change during the run. Keep these private game DLL copies out of Git and release packages.
 
-The normal project's legacy `PackAndDeploy` after-build target can modify a game installation. This verification tool invokes Roslyn directly and produces an isolated probe assembly whose version comes from the current source metadata. It is not a release/package builder. CI, release metadata and packaging are handled separately.
+The project no longer contains automatic deployment targets. This verification tool invokes Roslyn directly, builds the full release assembly identity from `version.txt` and matching source metadata, and keeps outputs outside the game/repository. Release packaging and public-reference CI are handled by `tools/ci.py`; see [Release](Release.md).
 
 ## Manual KSP checks
 

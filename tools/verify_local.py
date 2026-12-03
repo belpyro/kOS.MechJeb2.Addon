@@ -26,6 +26,7 @@ def main():
     parser.add_argument("--framework-refs", type=Path, required=True, help=".NET Framework 4.8 reference directory")
     parser.add_argument("--cecil", type=Path, required=True, help="Mono.Cecil.dll 0.11.x")
     parser.add_argument("--log-source", type=Path, required=True, help="KSPBuildTools 0.0.5 build/include/Log.cs")
+    parser.add_argument("--registry-body-aliases", type=Path, help="Explicit body alias fixture for public-reference CI; installed checks normally read ModuleManager.ConfigCache")
     parser.add_argument("--mono", default=shutil.which("mono"))
     parser.add_argument("--dotnet", default=shutil.which("dotnet"))
     options = parser.parse_args()
@@ -77,8 +78,9 @@ def main():
 
     framework = [options.framework_refs / filename for filename in
                  ("mscorlib.dll", "System.dll", "System.Core.dll", "System.Xml.dll", "System.Web.Extensions.dll")]
-    common = [options.dotnet, options.csc, "-nologo", "-preferreduilang:en-US", "-noconfig", "-nostdlib+",
-              "-langversion:latest", "-optimize+", "-warn:4", "-warnaserror+"]
+    common = [options.dotnet, options.csc.resolve(), "-nologo", "-preferreduilang:en-US", "-noconfig", "-nostdlib+",
+              "-langversion:latest", "-optimize+", "-warn:4", "-warnaserror+", "-deterministic+",
+              "-pathmap:" + str(repository) + "=/_/src," + str(workspace) + "=/_/verification," + str(options.log_source.resolve().parent) + "=/_/build-dependencies"]
     common += ["-r:" + str(reference.resolve()) for reference in framework]
     common += ["-r:" + str(references / source_path.name) for source_path in installed]
     project = repository / "kOS.MechJeb2.Addon"
@@ -88,8 +90,14 @@ def main():
     components = ([int(component) for component in version.split(".")] if isinstance(version, str)
                   else [version.get(key, 0) for key in ("MAJOR", "MINOR", "PATCH", "BUILD")])
     components += [0] * (4 - len(components))
+    if ".".join(str(component) for component in components[:3]) != (repository / "version.txt").read_text().strip():
+        raise RuntimeError("Source .version does not match version.txt; run tools/package.py --sync-metadata.")
     version_source = workspace / "ProbeVersion.cs"
-    version_source.write_text('[assembly: System.Reflection.AssemblyVersion("' + ".".join(str(component) for component in components) + '")]\n')
+    assembly_version = ".".join(str(component) for component in components)
+    version_source.write_text('[assembly: System.Reflection.AssemblyVersion("' + assembly_version + '")]\n'
+                              '[assembly: System.Reflection.AssemblyFileVersion("' + assembly_version + '")]\n'
+                              '[assembly: System.Reflection.AssemblyInformationalVersion("' + ".".join(str(component) for component in components[:3]) + '")]\n'
+                              '[assembly: KSPAssembly("kOS.MechJeb2.Addon", ' + ", ".join(str(component) for component in components[:3]) + ')]\n')
     execute_check("plugin-compile", [*common, "-target:library", "-out:" + str(builds / "kOS.MechJeb2.Addon.dll"),
                                      *sources, options.log_source.resolve(), version_source])
     test_sources = [source_path for source_path in sources if source_path.name != "AssemblyInfo.cs"]
@@ -107,7 +115,8 @@ def main():
     execute_check("script-compiler-compile", [*common, "-r:" + str(options.cecil.resolve()), "-target:exe",
                                              "-out:" + str(compiler_probe), repository / "Tests/ScriptCompilerTests.cs"])
     registry_path = workspace / "installed-script-registry.json"
-    execute_check("script-registry", [options.mono, compiler_probe, "--inventory", game / "GameData", registry_path])
+    alias_arguments = [options.registry_body_aliases.resolve()] if options.registry_body_aliases else []
+    execute_check("script-registry", [options.mono, compiler_probe, "--inventory", game / "GameData", registry_path, *alias_arguments])
     execute_check("script-compiler", [options.mono, compiler_probe, registry_path, repository, workspace / "script-results.json"])
     for entry in manifest:
         if digest(Path(entry["source"])) != entry["sha256"]:

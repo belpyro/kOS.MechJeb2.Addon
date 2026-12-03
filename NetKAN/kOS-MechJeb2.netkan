@@ -1,0 +1,5 @@
+{
+  "identifier": "kOS-MechJeb2",
+  "$kref": "#/ckan/ksp-avc/https://github.com/belpyro/kOS.MechJeb2.Addon/releases/latest/download/kOS.MechJeb2.Addon.version",
+  "$vref": "#/ckan/ksp-avc"
+}

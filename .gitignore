@@ -547,3 +547,7 @@ FodyWeavers.xsd
 # Additional files built by Visual Studio
 
 # End of https://www.toptal.com/developers/gitignore/api/rider,visualstudio,unity
+
+# Isolated build dependencies and release output
+/.ci-cache/
+/dist/
