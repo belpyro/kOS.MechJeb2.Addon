@@ -157,6 +157,7 @@ public sealed class SmartFixtureSettings
     private readonly SmartFixtureCore _core;
     private FixtureMode _mode;
     public SmartFixtureSettings(SmartFixtureCore core) { _core = core; }
+    public Editable DesiredInclination = new Editable();
     public FixtureMode AscentType { get => _mode; set { _mode = value; _core.Classic.Users.Clear(); _core.Psg.Users.Clear(); } }
 }
 public sealed class SmartFixtureNode { public bool Enabled, HasNode = true; }
@@ -202,7 +203,7 @@ public sealed class SmartFixtureModule
         if (mode != SmartFixtureMode.SURFACE) smoothControl = false;
     }
 }
-public sealed class SmartFixtureCore
+public class SmartFixtureCore
 {
     public FixtureAutopilot Classic = new FixtureAutopilot(), Psg = new FixtureAutopilot();
     public SmartFixtureNode Node = new SmartFixtureNode();

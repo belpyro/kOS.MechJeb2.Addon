@@ -58,7 +58,7 @@ SET origFairingMaxAerothermalFlux TO asc:FAIRINGMAXAEROTHERMALFLUX.
 SET origHotStaging TO asc:HOTSTAGING.
 SET origHotStagingLeadTime TO asc:HOTSTAGINGLEADTIME.
 SET origDropSolids TO asc:DROPSOLIDS.
-SET origDropSolidsLeadTime TO asc:DROPSOLIDSLEADTIME.
+SET origDropSolidsTwrPct TO asc:DROPSOLIDSTWRPCT.
 SET origClampAutoStageThrustPct TO asc:CLAMPAUTOSTAGETHRUSTPCT.
 SET origDesiredInclination TO asc:DESIREDINCLINATION.
 SET origCorrectiveSteering TO asc:CORRECTIVESTEERING.
@@ -262,7 +262,7 @@ PRINT "-------------------------------".
 // -----------------------------------------------------------------------------
 PRINT "TEST: ASCENTTYPE / ASCTYPE (read-only)".
 
-// currently AscentType == 0 => "CLASSIC" or "NOT SUPPORTED"
+// Dev #2128 exposes CLASSIC and PSG; PVG is an input alias for PSG.
  ASSERT_EQ("ASCENTTYPE equals alias ASCTYPE", asc:ASCENTTYPE, asc:ASCTYPE).
 
 // just verify that the current string is not empty
@@ -457,27 +457,27 @@ ASSERT_EQ("HOTSTAGINGLEADTIME restored", origHotStagingLeadTime, asc:HOTSTAGINGL
 PRINT "HOTSTAGING tests done.".
 PRINT "-------------------------------".
 // -----------------------------------------------------------------------------
-// Test: DROPSOLIDS / DROPSOLIDSLEADTIME
+// Test: DROPSOLIDS / DROPSOLIDSTWRPCT
 // -----------------------------------------------------------------------------
-PRINT "TEST: DROPSOLIDS + DROPSOLIDSLEADTIME".
+PRINT "TEST: DROPSOLIDS + DROPSOLIDSTWRPCT".
 
 SET asc:DROPSOLIDS TO NOT origDropSolids.
 WAIT 0.1.
 
 ASSERT_EQ("DROPSOLIDS toggled", NOT origDropSolids, asc:DROPSOLIDS).
 
-SET newDropLead TO origDropSolidsLeadTime + 0.5.
-SET asc:DROPSOLIDSLEADTIME TO newDropLead.
+SET newDropTwrPct TO MIN(1, origDropSolidsTwrPct + 0.1).
+SET asc:DROPSOLIDSTWRPCT TO newDropTwrPct.
 WAIT 0.1.
 
-ASSERT_EQ("DROPSOLIDSLEADTIME set", newDropLead, asc:DROPSOLIDSLEADTIME).
+ASSERT_EQ("DROPSOLIDSTWRPCT set", newDropTwrPct, asc:DROPSOLIDSTWRPCT).
 
 SET asc:DROPSOLIDS TO origDropSolids.
-SET asc:DROPSOLIDSLEADTIME TO origDropSolidsLeadTime.
+SET asc:DROPSOLIDSTWRPCT TO origDropSolidsTwrPct.
 WAIT 0.1.
 
 ASSERT_EQ("DROPSOLIDS restored", origDropSolids, asc:DROPSOLIDS).
-ASSERT_EQ("DROPSOLIDSLEADTIME restored", origDropSolidsLeadTime, asc:DROPSOLIDSLEADTIME).
+ASSERT_EQ("DROPSOLIDSTWRPCT restored", origDropSolidsTwrPct, asc:DROPSOLIDSTWRPCT).
 
 PRINT "DROPSOLIDS tests done.".
 PRINT "-------------------------------".

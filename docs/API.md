@@ -1,0 +1,592 @@
+# Existing wrapper API
+
+For PSG and SmartASS, see [PSG](PSG.md) and [SmartASS](SmartASS.md).
+
+## Core wrapper (`ADDONS:MJ:CORE`)
+
+The core wrapper now only exposes core status, since all functional wrappers are available directly on the addon.
+
+| Suffix    | Type    | Description                                   |
+|-----------|---------|-----------------------------------------------|
+| `RUNNING` | Boolean | True if a master MechJeb core is bound/active |
+
+```ks
+set mjCore to addons:mj:core.
+
+if mjCore:running {
+    print "MechJeb core is running.".
+} else {
+    print "MechJeb core is not available.".
+}
+```
+
+---
+
+### Vessel state wrapper (`ADDONS:MJ:VESSEL` / `ADDONS:MJ:VESSELINFO`)
+
+This wrapper exposes real-time vessel state (numbers mostly taken from MechJeb's internal `VesselState`).
+All suffix names are case-insensitive in kOS; here they are shown in UPPERCASE as they are registered.
+
+#### Time & gravity
+
+| Suffix  | Alias | Description                                 |
+|---------|-------|---------------------------------------------|
+| `TIME`  | `T`   | Universal time in seconds                   |
+| `LOCALG`| `G`   | Local gravitational acceleration (m/s²)     |
+
+#### Velocities
+
+| Suffix                   | Alias     | Description                                                   |
+|--------------------------|-----------|---------------------------------------------------------------|
+| `SPEEDORBITAL`           | `ORBVEL`  | Orbital speed relative to the reference body (m/s)           |
+| `SPEEDSURFACE`           | `SURFVEL` | Surface speed relative to the rotating body (m/s)            |
+| `SPEEDVERTICAL`          | `VERTVEL` | Vertical component of surface velocity (m/s)                 |
+| `SPEEDSURFACEHORIZONTAL` | `SURFHVEL`| Horizontal component of surface velocity (m/s)               |
+| `SPEEDORBITHORIZONTAL`   | `ORBHVEL` | Horizontal component of orbital velocity (m/s)               |
+
+#### Attitude
+
+| Suffix          | Alias   | Description                                     |
+|-----------------|---------|-------------------------------------------------|
+| `VESSELHEADING` | `HDG`   | Vessel heading in degrees (0 = North)          |
+| `VESSELPITCH`   | `PITCH` | Vessel pitch in degrees (0 = horizon, + up)    |
+| `VESSELROLL`    | `ROLL`  | Vessel roll in degrees                         |
+
+#### Altitudes
+
+| Suffix              | Alias    | Description                                             |
+|---------------------|----------|---------------------------------------------------------|
+| `ALTITUDEASL`       | `ALTASL` | Altitude above sea level (m)                           |
+| `ALTITUDETRUE`      | `ALTTRUE`| True altitude above terrain (m)                        |
+| `SURFACEALTITUDEASL`| `SURFALT`| Surface altitude above sea level under the vessel (m)  |
+
+#### Orbit
+
+| Suffix                     | Alias   | Description                                  |
+|----------------------------|---------|----------------------------------------------|
+| `ORBITAPA`                 | `APA`   | Apoapsis altitude above sea level (m)        |
+| `ORBITPEA`                 | `PEA`   | Periapsis altitude above sea level (m)       |
+| `ORBITPERIOD`              | `ORBITPER` | Orbital period (s)                        |
+| `ORBITTIMETOAP`            | `TTOAP` | Time to apoapsis (s)                         |
+| `ORBITTIMETOPE`            | `TTOPE` | Time to periapsis (s)                        |
+| `ORBITLAN`                 | `LAN`   | Longitude of ascending node (deg)            |
+| `ORBITARGUMENTOFPERIAPSIS` | `ARGPE` | Argument of periapsis (deg)                  |
+| `ORBITINCLINATION`         | `INCL`  | Orbital inclination (deg)                    |
+| `ORBITECCENTRICITY`        | `ECC`   | Orbital eccentricity                         |
+| `ORBITSEMIAXIS`            | `SMA`   | Orbital semi-major axis (m)                  |
+
+#### Surface position
+
+| Suffix              | Alias    | Description                                         |
+|---------------------|----------|-----------------------------------------------------|
+| `CELESTIALLONGITUDE`| `CESTLON`| Sub-vessel longitude on the celestial body (deg)    |
+| `LATITUDE`          | `LAT`    | Vessel latitude (deg)                               |
+| `LONGITUDE`         | `LON`    | Vessel longitude (deg)                              |
+
+#### Aero angles
+
+| Suffix              | Alias    | Description                                                              |
+|---------------------|----------|--------------------------------------------------------------------------|
+| `AOA`               | _(none)_ | Angle of attack relative to airflow (deg)                                |
+| `AOS`               | _(none)_ | Angle of sideslip relative to airflow (deg)                              |
+| `DISPLACEMENTANGLE` | `DISPANG`| Angle between velocity vector and reference orientation (deg)            |
+
+#### Aero / speed / drag
+
+| Suffix         | Alias | Description                                          |
+|----------------|-------|------------------------------------------------------|
+| `MACH`         | `MACH`| Mach number (speed relative to speed of sound)      |
+| `SPEEDOFSOUND` | `SOS` | Local speed of sound (m/s)                          |
+| `DRAGCOEF`     | `CD`  | Effective drag coefficient                          |
+
+#### Atmosphere / pressure
+
+| Suffix                   | Alias  | Description                                              |
+|--------------------------|--------|----------------------------------------------------------|
+| `ATMOSPHERICDENSITYGRAMS`| `RHO`  | Atmospheric density (g/m³)                               |
+| `MAXDYNAMICPRESSURE`     | `QMAX` | Maximum dynamic pressure experienced this flight (Pa)    |
+| `DYNAMICPRESSURE`        | `Q`    | Current dynamic pressure (Pa)                            |
+
+#### Intake air
+
+| Suffix              | Alias       | Description                                                  |
+|---------------------|-------------|--------------------------------------------------------------|
+| `INTAKEAIR`         | `INTAKE`    | Instantaneous intake air resource amount                     |
+| `INTAKEAIRALLINTAKES`| `INTAKEALL`| Total intake air supply from all intakes                     |
+| `INTAKEAIRNEEDED`   | `INTAKENEED`| Intake air needed by engines at current throttle             |
+| `INTAKEAIRATMAX`    | `INTAKEMAX` | Intake air supply at maximum speed/flow                      |
+
+#### Misc orbital / aerothermal
+
+| Suffix                        | Alias    | Description                                                             |
+|-------------------------------|----------|-------------------------------------------------------------------------|
+| `ANGLETOPROGRADE`            | `ANGPRO` | Angle between vessel forward and velocity prograde vector (deg)        |
+| `FREEMOLECULARAEROTHERMALFLUX`| `FMFLUX`| Estimated free molecular aerothermal flux (W/m²)                        |
+
+#### Net forces
+
+| Suffix     | Alias | Description                         |
+|------------|-------|-------------------------------------|
+| `PUREDRAG` | `DRAG`| Pure drag acceleration magnitude (m/s²)       |
+| `PURELIFT` | `LIFT`| Pure lift acceleration magnitude (m/s²)       |
+
+#### Example
+
+```ks
+set mjVessel to addons:mj:vessel.
+
+print "Surface speed: " + mjVessel:SPEEDSURFACE.
+print "Altitude ASL:  " + mjVessel:ALTITUDEASL.
+print "Q:             " + mjVessel:DYNAMICPRESSURE.
+print "Mach:          " + mjVessel:MACH.
+print "AoA:           " + mjVessel:AOA.
+```
+---
+
+### Info items wrapper (`ADDONS:MJ:INFO`)
+
+This wrapper exposes MechJeb “Info Items” (methods marked with `ValueInfoItem`) as kOS suffixes.
+All suffix names are case-insensitive in kOS; here they are shown in UPPERCASE as they are registered.
+
+#### Maneuver / node
+
+| Suffix                     | Alias     | Description                         |
+|----------------------------|-----------|-------------------------------------|
+| `NEXTMANEUVERNODEBURNTIME` | `BURN`    | Burn time for next maneuver node    |
+| `TIMETOMANEUVERNODE`       | `NODEETA` | Time to next maneuver node          |
+| `NEXTMANEUVERNODEDELTAV`   | `NODEDV`  | ΔV of the next maneuver node        |
+
+#### TWR / thrust / acceleration
+
+| Suffix          | Alias    | Description                           |
+|-----------------|----------|---------------------------------------|
+| `SURFACETWR`    | `STWR`   | Surface TWR                           |
+| `LOCALTWR`      | `LTWR`   | Local TWR                             |
+| `THROTTLETWR`   | `TTWR`   | TWR at current throttle               |
+| `CURRENTACC`    | `ACC`    | Current acceleration                  |
+| `CURRENTTHRUST` | `THRUST` | Current thrust (kN)                   |
+| `MAXTHRUST`     | `MAXTH`  | Maximum possible thrust               |
+| `MINTHRUST`     | `MINTH`  | Minimum engine thrust                 |
+| `MAXACC`        | `MAXACC` | Maximum acceleration                  |
+| `MINACC`        | `MINACC` | Minimum acceleration                  |
+| `ACCELERATION`  | `A`      | Net acceleration                      |
+
+#### Atmosphere / pressure / drag
+
+| Suffix           | Alias   | Description                         |
+|------------------|---------|-------------------------------------|
+| `ATMPRESSUREKPA` | `P_KPA` | Atmospheric pressure (kPa)         |
+| `ATMPRESSURE`    | `P`     | Atmospheric pressure (normalized?) |
+| `ATMDESITYDRAG`  | `DRAG`  | Current vessel drag force, kN              |
+| `DRAGCOEF`       | `CD`    | Aerodynamic drag coefficient       |
+
+#### Coordinates / position
+
+| Suffix             | Alias   | Description                     |
+|--------------------|---------|---------------------------------|
+| `COORDINATESTRING` | `COORD` | Formatted latitude/longitude    |
+
+#### Orbit basics
+
+| Suffix                   | Alias      | Description                            |
+|--------------------------|------------|----------------------------------------|
+| `MEANANOMALY`            | `MA`       | Mean anomaly                           |
+| `CURRENTORBITSUMMARY`    | `ORBSUM`   | Current orbit summary                  |
+| `TARGETORBITSUMMARY`     | `TORBSUM`  | Target orbit summary                   |
+| `CURRENTORBITSUMMARYINC` | `ORBSUMINC`| Orbit summary incl. inclination        |
+| `TARGETORBITSUMMARYINC`  | `TORBSUMINC`| Target orbit summary incl. incl.     |
+| `ORBITALENERGY`          | `ENERGY`   | Specific orbital energy                |
+| `POTENTIALENERGY`        | `POT`      | Potential orbital energy               |
+| `KINETICENERGY`          | `KIN`      | Kinetic energy                         |
+| `TIMETOIMPACT`           | `IMPACT`   | Removed in Dev #2128; returns an `Unavailable:` string              |
+| `SUICIDEBURNCOUNTDOWN`   | `SBC`      | Removed in Dev #2128; returns an `Unavailable:` string                |
+| `TIMETOSOITRANSITION`    | `SOIETA`   | Time to SOI transition                 |
+| `SURFACEGRAVITY`         | `g`        | Surface gravity                        |
+| `ESCAPEVELOCITY`         | `VESC`     | Escape velocity                        |
+| `CIRCULARORBITSPEED`     | `VCIRC`    | Circular orbit velocity                |
+
+#### RCS
+
+| Suffix              | Alias    | Description                      |
+|---------------------|----------|----------------------------------|
+| `RCSTHRUST`         | `RCSF`   | RCS thrust                       |
+| `RCSTRANSLATIONEFF` | `RCSEFF` | RCS translation efficiency       |
+| `RCSDELTAVVAC`      | `RCSDV`  | RCS ΔV in vacuum                 |
+
+#### Angular velocity
+
+| Suffix            | Alias    | Description         |
+|-------------------|----------|---------------------|
+| `ANGULARVELOCITY` | `ANGVEL` | Angular velocity    |
+
+#### Vessel basics
+
+| Suffix            | Alias    | Description                          |
+|-------------------|----------|--------------------------------------|
+| `VESSELNAME`      | `NAME`   | Vessel name                          |
+| `VESSELTYPE`      | `TYPE`   | Vessel type                          |
+| `VESSELMASS`      | `MASS`   | Total vessel mass                    |
+| `MAXVESSELMASS`   | `MASSMAX`| Maximum vessel mass                  |
+| `DRYMASS`         | `DRYM`   | Dry mass                             |
+| `LFO_MASS`        | `LFO`    | Liquid fuel and oxidizer mass        |
+| `MONOPROP_MASS`   | `MP`     | MonoPropellant mass                  |
+| `ELECTRICCHARGE`  | `EC`     | Electric charge                      |
+| `PARTCOUNT`       | `PC`     | Part count                           |
+| `MAXPARTCOUNT`    | `PCMAX`  | Maximum part count                   |
+| `PARTCOUNTANDMAX` | `PCM`    | Part count with max info             |
+| `STRUTCOUNT`      | `STRUTS` | Strut count                          |
+| `FUELLINESCOUNT`  | `LINES`  | Fuel lines count                     |
+| `VESSELCOST`      | `COST`   | Vessel cost                          |
+| `CREWCOUNT`       | `CREW`   | Crew count                           |
+| `CREWCAPACITY`    | `CAP`    | Crew capacity                        |
+
+#### Target distance / relative motion
+
+| Suffix                       | Alias   | Description                           |
+|------------------------------|---------|---------------------------------------|
+| `TARGETDISTANCE`             | `TDIST` | Distance to target                    |
+| `HEADINGTOTARGET`            | `THDG`  | Heading to target                     |
+| `TARGETRELV`                 | `TRELV` | Relative velocity to target           |
+| `TARGETTTCLOSEAPP`           | `TCA`   | Time to closest approach              |
+| `TARGETCLOSEAPPDIST`         | `CADIST`| Closest approach distance             |
+| `TARGETCLOSEAPPRELV`         | `CAREL` | Relative velocity at closest approach |
+
+#### Biomes
+
+| Suffix            | Alias      | Description           |
+|-------------------|------------|-----------------------|
+| `CURRENTRAWBIOME` | `RAWBIOME` | Raw biome identifier  |
+| `CURRENTBIOME`    | `BIOME`    | Display biome name    |
+
+#### Stage ΔV / burn time
+
+| Suffix              | Alias    | Description                                |
+|---------------------|----------|--------------------------------------------|
+| `STAGEDELTAVVAC`    | `SDV`    | Stage ΔV in vacuum                         |
+| `STAGEDELTAVATM`    | `SDVATM` | Stage ΔV in atmosphere                     |
+| `STAGEDELTAVATMVAC` | `SDVSTR` | Combined/Formatted stage ΔV atm/vac        |
+| `STAGETIMEFULL`     | `TBURNF` | Stage burn time at full throttle           |
+| `STAGETIMECURRENT`  | `TBURNC` | Stage burn time at current throttle        |
+| `STAGETIMEHOVER`    | `THOVER` | Stage hover time                           |
+| `TOTALDVVAC`        | `TDV`    | Total vessel ΔV in vacuum                  |
+| `TOTALDVATM`        | `TDVATM` | Total vessel ΔV in atmosphere              |
+| `TOTALDVATMVAC`     | `TDVSTR` | Combined/Formatted total ΔV atm/vac        |
+
+#### Example
+
+```ks
+set info to addons:mj:info.
+
+print "Surface TWR:    " + info:SURFACETWR.
+print "Total DV (vac): " + info:TOTALDVVAC.
+print "Stage DV (vac): " + info:STAGEDELTAVVAC.
+print "Target dist:    " + info:TARGETDISTANCE.
+print "Biome:          " + info:CURRENTBIOME.
+```
+
+---
+
+### Ascent autopilot wrapper (`ADDONS:MJ:ASCENT`)
+
+This wrapper exposes MechJeb’s **classic ascent guidance only** to kOS.
+All suffix names are case-insensitive in kOS; here they are shown in UPPERCASE as they are registered.
+
+#### Getting the wrapper
+
+```ks
+set mj  to addons:mj.
+set asc to mj:ascent.
+```
+
+---
+
+#### Basic control
+
+| Suffix       | Alias    | Type   | R/W | Description                                      |
+|--------------|----------|--------|-----|--------------------------------------------------|
+| `ENABLED`    | –        | bool   | R/W | Read native state; enable adds the addon user, disable removes only that user.        |
+| `ASCENTTYPE` | `ASCTYPE`| string | R/W | Ascent mode: `CLASSIC` or `PSG`; accepts `PVG` as an alias. Changes require inactive ascent.     |
+
+---
+
+#### Target orbit (classic)
+
+| Suffix               | Alias   | Type   | R/W | Description                              |
+|----------------------|---------|--------|-----|------------------------------------------|
+| `DESIREDALTITUDE`    | `DSRALT`| number | R/W | Desired orbit altitude (m).             |
+| `DESIREDINCLINATION` | `INC`   | number | R/W | Desired orbital inclination (degrees).  |
+
+---
+
+#### Turn profile (gravity turn)
+
+| Suffix               | Alias      | Type   | R/W | Description                                       |
+|----------------------|------------|--------|-----|---------------------------------------------------|
+| `TURNSTARTALTITUDE`  | `STARTALT` | number | R/W | Altitude to start gravity turn (m).              |
+| `TURNSTARTVELOCITY`  | `STARTV`   | number | R/W | Velocity to start gravity turn (m/s).            |
+| `TURNENDALTITUDE`    | `ENDALT`   | number | R/W | Altitude to finish gravity turn (m).             |
+| `TURNENDANGLE`       | `ENDANG`   | number | R/W | Pitch angle at end of gravity turn (degrees).    |
+| `TURNSHAPEEXPONENT`  | `TSHAPEEXP`| number | R/W | Turn shape exponent (0–1, clamped).              |
+| `AUTOPATH`           | –          | bool   | R/W | Automatically compute turn profile (AutoPath).   |
+
+---
+
+#### Roll profile
+
+| Suffix          | Alias     | Type   | R/W | Description                                      |
+|-----------------|-----------|--------|-----|--------------------------------------------------|
+| `FORCEROLL`     | `FROLL`   | bool   | R/W | Force roll during ascent.                        |
+| `VERTICALROLL`  | `VROLL`   | number | R/W | Roll angle during vertical ascent (degrees).     |
+| `TURNROLL`      | `TROLL`   | number | R/W | Roll angle during gravity turn (degrees).        |
+| `ROLLALTITUDE`  | `ROLLALT` | number | R/W | Altitude where roll is applied (m).              |
+
+---
+
+#### Corrective steering
+
+| Suffix                  | Alias        | Type   | R/W | Description                               |
+|-------------------------|--------------|--------|-----|-------------------------------------------|
+| `CORRECTIVESTEERING`    | `CSTEER`     | bool   | R/W | Enable classic corrective steering.       |
+| `CORRECTIVESTEERINGGAIN`| `CSTEERGAIN` | number | R/W | Corrective steering gain (multiplier).    |
+
+---
+
+#### AoA & dynamic pressure limits
+
+| Suffix                     | Alias      | Type   | R/W | Description                                             |
+|----------------------------|------------|--------|-----|---------------------------------------------------------|
+| `LIMITAOA`                 | `LIMAOA`   | bool   | R/W | Enable angle-of-attack limit.                          |
+| `MAXAOA`                   | –          | number | R/W | Maximum allowed AoA (degrees).                         |
+| `AOALIMITFADEOUTPRESSURE`  | `AOAFADEQ` | number | R/W | Pressure (Q) where AoA limit fades out.                |
+| `LIMITQA`                  | `LIMQA`    | number | R/W | Dynamic pressure limit (Q).                            |
+| `LIMITQAENABLED`           | `LIMQAEN`  | bool   | R/W | Enable dynamic pressure limit (Q).                     |
+| `LIMITTOPREVENTOVERHEATS`  | `LIMOVHT`  | bool   | R/W | Limit thrust to prevent engine overheating.            |
+
+---
+
+#### Circularization & QoL
+
+| Suffix                | Alias     | Type | R/W | Description                                   |
+|-----------------------|-----------|------|-----|-----------------------------------------------|
+| `SKIPCIRCULARIZATION` | `SKIPCIRC`| bool | R/W | Skip circularization burn at apoapsis.        |
+
+---
+
+#### Autostage (ascent-specific toggle)
+
+| Suffix      | Alias | Type | R/W | Description                                |
+|-------------|-------|------|-----|--------------------------------------------|
+| `AUTOSTAGE` | –     | bool | R/W | Enable MechJeb autostaging for ascent.     |
+
+---
+
+#### Autostage settings (ascent-specific staging rules)
+
+| Suffix                   | Alias        | Type   | R/W | Description                                         |
+|--------------------------|--------------|--------|-----|-----------------------------------------------------|
+| `AUTOSTAGELIMIT`         | `ASTGLIM`    | int    | R/W | Maximum number of stages to auto-stage.            |
+| `AUTOSTAGEPREDELAY`      | `ASTGPRE`    | number | R/W | Delay before staging (seconds).                    |
+| `AUTOSTAGEPOSTDELAY`     | `ASTGPOST`   | number | R/W | Delay after staging (seconds).                     |
+| `CLAMPAUTOSTAGETHRUSTPCT`| `CLAMPTHRUST`| number | R/W | Minimum thrust fraction for autostage (0–1, clamped). |
+
+---
+
+#### Fairing jettison conditions
+
+| Suffix                     | Alias     | Type   | R/W | Description                                       |
+|----------------------------|-----------|--------|-----|---------------------------------------------------|
+| `FAIRINGMAXDYNAMICPRESSURE`| `FMAXQ`   | number | R/W | Maximum dynamic pressure for fairing jettison.    |
+| `FAIRINGMINALTITUDE`       | `FMINALT` | number | R/W | Minimum altitude for fairing jettison (m).        |
+| `FAIRINGMAXAEROTHERMALFLUX`| `FMAXFLUX`| number | R/W | Maximum aerothermal flux for fairing jettison.    |
+
+---
+
+#### Hot staging & solids
+
+| Suffix               | Alias      | Type   | R/W | Description                                      |
+|----------------------|------------|--------|-----|--------------------------------------------------|
+| `HOTSTAGING`         | `HOTSTAGE` | bool   | R/W | Enable hot staging.                              |
+| `HOTSTAGINGLEADTIME` | `HOTLEAD`  | number | R/W | Hot staging lead time (seconds).                 |
+| `DROPSOLIDS`         | `DRPSLD`   | bool   | R/W | Enable dropping of solid boosters.               |
+| `DROPSOLIDSTWRPCT` | `SLDSTWR` | number | R/W | Dimensionless booster TWR threshold (native fraction, not seconds). |
+
+`DROPSOLIDSLEADTIME` / `SLDSLEAD` are retained only to report an explicit unsupported-operation error: Dev #2128 removed the old seconds setting.
+
+---
+
+#### Autodeploy (antennas & panels)
+
+| Suffix                  | Alias      | Type | R/W | Description                                      |
+|-------------------------|------------|------|-----|--------------------------------------------------|
+| `AUTODEPLOYANTENNAS`    | `AUTODANT` | bool | R/W | Automatically deploy antennas after launch.      |
+| `AUTODEPLOYSOLARPANELS` | `AUTODSOL` | bool | R/W | Automatically deploy solar panels after launch.  |
+
+---
+
+#### Ascent auto-warp
+
+| Suffix    | Alias  | Type | R/W | Description                                          |
+|-----------|--------|------|-----|------------------------------------------------------|
+| `AUTOWARP`| `AWARP`| bool | R/W | Enable automatic time warp for ascent.   |
+
+---
+
+#### Example: configuring a Classic ascent
+
+These settings are an API illustration; tune them for the vehicle and launch site before enabling guidance.
+
+```ks
+set mj  to addons:mj.
+set asc to mj:ascent.
+
+set asc:ascenttype to "CLASSIC".
+
+// Basic target orbit
+set asc:desiredaltitude    to 250000.
+set asc:desiredinclination to 51.6.
+
+// Turn profile
+set asc:turnstartaltitude  to 1500.
+set asc:turnendaltitude    to 70000.
+set asc:turnendangle       to 0.
+set asc:turnshapeexponent  to 0.4.
+
+// Roll profile
+set asc:forceroll    to true.
+set asc:verticalroll to 0.
+set asc:turnroll     to 0.
+
+// Safety limits
+set asc:limitaoa                to true.
+set asc:maxaoa                  to 5.
+set asc:limitqaenabled          to true.
+set asc:limitqa                 to 45000.
+set asc:limittopreventoverheats to true.
+
+// Autostage & fairings
+set asc:autostage                 to true.
+set asc:autostagelimit            to 5.
+set asc:autostagepredelay         to 0.5.
+set asc:autostagepostdelay        to 0.5.
+set asc:fairingmaxdynamicpressure to 25000.
+set asc:fairingminaltitude        to 30000.
+
+// QoL features
+set asc:autodeployantennas    to true.
+set asc:autodeploysolarpanels to true.
+set asc:skipcircularization   to false.
+set asc:autowarp              to true.
+
+// Review the profile in the MechJeb GUI before engaging guidance.
+```
+
+---
+
+### Maneuver planner (`ADDONS:MJ:PLANNER`)
+
+This wrapper provides access to MechJeb's maneuver planner operations for creating maneuver nodes.
+
+#### Getting the wrapper
+
+```ks
+set mj      to addons:mj.
+set planner to mj:planner.
+```
+
+---
+
+#### Utility suffixes
+
+| Suffix       | Type | Description                                   |
+|--------------|------|-----------------------------------------------|
+| `OPERATIONS` | List | List of all available MechJeb operation names |
+
+---
+
+#### Basic operations
+
+| Suffix        | Parameters                   | Description               |
+|---------------|------------------------------|---------------------------|
+| `CHANGEPE`    | altitude (m), timeRef        | Change periapsis          |
+| `CHANGEAP`    | altitude (m), timeRef        | Change apoapsis           |
+| `CIRCULARIZE` | timeRef                      | Circularize orbit         |
+| `ELLIPTICIZE` | peA (m), apA (m), timeRef    | Set both apsides          |
+| `SEMIMAJOR`   | sma (m), timeRef             | Change semi-major axis    |
+
+---
+
+#### TimeRef values
+
+| Value             | Description                              |
+|-------------------|------------------------------------------|
+| `APOAPSIS`        | At next apoapsis                         |
+| `PERIAPSIS`       | At next periapsis                        |
+| `X_FROM_NOW`      | After specified time                     |
+| `EQ_ASCENDING`    | At equatorial ascending node             |
+| `EQ_DESCENDING`   | At equatorial descending node            |
+| `EQ_NEAREST_AD`   | At nearest equatorial node               |
+| `EQ_HIGHEST_AD`   | At highest equatorial node               |
+| `REL_ASCENDING`   | At relative ascending node (with target) |
+| `REL_DESCENDING`  | At relative descending node (with target)|
+| `REL_NEAREST_AD`  | At nearest relative node                 |
+| `REL_HIGHEST_AD`  | At highest relative node                 |
+| `CLOSEST_APPROACH`| At closest approach to target            |
+| `COMPUTED`        | MechJeb calculated optimal timing        |
+
+---
+
+#### Example: Raise and circularize orbit
+
+```ks
+set mj      to addons:mj.
+set planner to mj:planner.
+
+// Raise apoapsis to 200km at next periapsis
+planner:changeap(200000, "PERIAPSIS").
+
+// After executing first mjNode, circularize at apoapsis
+planner:circularize("APOAPSIS").
+```
+
+---
+
+### Node executor (`ADDONS:MJ:NODE`)
+
+This wrapper controls MechJeb's maneuver node executor for automatic execution of planned maneuvers.
+
+#### Getting the wrapper
+
+```ks
+set mj   to addons:mj.
+set mjNode to mj:node.
+```
+
+---
+
+#### Suffixes
+
+| Suffix     | Alias  | Type | R/W | Description                                |
+|------------|--------|------|-----|--------------------------------------------|
+| `ENABLED`  | –      | bool | R/W | Enable/disable node executor               |
+| `AUTOWARP` | `WARP` | bool | R/W | Enable automatic time warp to maneuver node|
+
+---
+
+#### Example: Execute a maneuver node
+
+This changes vessel controls and can warp/burn. A stopped executor does not by itself prove maneuver success.
+
+```ks
+set mj   to addons:mj.
+set mjNode to mj:node.
+
+// Configure executor
+set mjNode:autowarp to true.
+
+// Start executing the next maneuver node
+set mjNode:enabled to true.
+
+// Wait for burn to complete
+wait until not mjNode:enabled.
+print "mjNode executor stopped; inspect the orbit and remaining nodes.".
+```

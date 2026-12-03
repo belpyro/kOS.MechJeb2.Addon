@@ -1,0 +1,36 @@
+# Compatibility and migration
+
+## Validated installation
+
+| Component | Version used for verification |
+|---|---|
+| KSP | 1.12.5.3190, Windows x64 game installation |
+| MechJeb | 2.16.0.0, Dev #2128 |
+| kOS / kOS.Safe | 1.6.0.1 |
+| MechJeb source | `9be14a31e82eb9aab66785e6f4ea0c3f05e101c3` |
+
+Validation runs outside KSP on macOS/Mono using copied installed managed DLLs. No game/Unity binaries are redistributed. Matching assembly version `2.16.0.0` alone does not establish a matching MechJeb API: development builds can differ under the same assembly version.
+
+## Changes from v0.0.4
+
+- `PSG` / `PVG` / `PSGASCENT` expose the installed PSG implementation. Scripts written for old PVG internals or another mod's MechJeb addon need their suffixes and units checked.
+- `SMARTASS` / `SMARTACS` expose the native shared SmartASS module. Surface roll and direction-target fixed roll are separate settings.
+- `ASCENT:ASCENTTYPE` is writable and reports `CLASSIC` or `PSG`. `PVG` is accepted on input and normalized to `PSG`. Native mode changes are refused during engaged ascent.
+- Classic turn-profile values now bind to `MechJebModuleAscentClassicAutopilot`, where this MechJeb version stores them.
+- Ascent uses its own staging rules and thrust limits. `ASCENT:AUTOWARP` refers to ascent, while `NODE:AUTOWARP` refers to maneuver execution.
+- `DROPSOLIDSLEADTIME` / `SLDSLEAD` no longer exist natively. Reading or writing them throws a descriptive kOS error. Use `DROPSOLIDSTWRPCT` / `SLDSTWR`, a dimensionless fraction in 0…1. Do not copy seconds into this setting or multiply its value by 100.
+- `INFO:TIMETOIMPACT` / `IMPACT` and `INFO:SUICIDEBURNCOUNTDOWN` / `SBC` return descriptive `Unavailable:` strings because the corresponding native predictions were removed. They must not be used as numeric landing inputs.
+- Renamed native vessel/info members are mapped behind existing suffixes. The historical `ATMDESITYDRAG` spelling remains for script compatibility and reads the current drag force in kN. `DRAGCOEF` reads the current vessel drag coefficient.
+- Wrapper initialization is lazy and independent. An unsupported optional wrapper does not prevent unrelated wrappers from initializing. Bound delegates resolve the current core instance rather than retaining the first vessel.
+
+MechJeb also has its own native kOS integration in this development build. This project's entry point remains `ADDONS:MJ`; its suffixes and ownership rules are documented here. They are not interchangeable with another addon's namespace.
+
+## Ownership and limitations
+
+`ASCENT` and `PSG` use one shared addon user in the native ascent pool. Stop removes that user, preserving GUI users. An enabled autopilot may therefore remain enabled after an addon stop; inspect `OWNED` as well. If a GUI clears the pool, `OWNED` becomes false.
+
+SmartASS uses the native module's shared attitude request. Its target and settings are shared with the GUI. Engagement guards detect native ascent/node execution before the next attitude tick and detect foreign attitude users. These guards do not coordinate independent kOS steering, SAS or unrelated flight-control mods.
+
+PSG settings require an editable native plan. Full stage/coast-plan editing, timed launch windows, rendezvous launches and live-flight trajectory quality are outside the current API. The installed native plan remains authoritative; `RESETPLAN()` can replace its custom choices.
+
+Tests establish managed API compatibility, units, validation and controller arbitration. They do not establish flight feasibility, optimizer convergence, UI rendering or control performance in a running KSP session. See [Testing](Testing.md).

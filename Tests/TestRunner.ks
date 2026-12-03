@@ -56,7 +56,8 @@ UNTIL NOT running {
     PRINT "  5) Maneuver Planner wrapper tests".
     PRINT "  6) Basic maneuver tests".
     PRINT "  7) Node Executor wrapper tests".
-    PRINT "  8) Run ALL tests".
+    PRINT "  8) Run ALL tests (changes controls and maneuver nodes)".
+    PRINT "  9) Read-only PSG/SmartASS status checks".
     PRINT "  0) Exit".
     PRINT "".
 
@@ -109,9 +110,16 @@ UNTIL NOT running {
         RUN NodeExecutorWrapperTest.
         WAIT_FOR_KEY().
 
+    } ELSE IF choice = "9" {
+        RUN GuidanceStatusTest.
+        WAIT_FOR_KEY().
+
     } ELSE IF choice = "8" {
         PRINT "".
         PRINT "Running ALL test suites...".
+
+        RUN GuidanceStatusTest.
+        WAIT_FOR_KEY().
 
         PRINT "---------------- CORE ----------------".
         RUN CoreWrapperTest.
@@ -143,7 +151,7 @@ UNTIL NOT running {
 
     } ELSE {
         PRINT "".
-        PRINT "Unknown choice: " + choice + " (expected 0-8).".
+        PRINT "Unknown choice: " + choice + " (expected 0-9).".
         WAIT_FOR_KEY().
     }.
 }.
