@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Concurrent;
 using System.Reflection;
+using System.Linq;
 using kOS.Safe.Exceptions;
 
 namespace kOS.MechJeb2.Addon.Utils
@@ -44,13 +45,16 @@ namespace kOS.MechJeb2.Addon.Utils
         private static readonly ConcurrentDictionary<Tuple<Type, string>, MethodInfo> Methods =
             new ConcurrentDictionary<Tuple<Type, string>, MethodInfo>();
 
-        public static object Call(object target, string name)
+        public static object Call(object target, string name, params object[] arguments)
         {
             if (target == null) throw new KOSException("MechJeb module is unavailable: " + name);
-            var method = Methods.GetOrAdd(Tuple.Create(target.GetType(), name), key =>
-                key.Item1.GetMethod(name, Flags, null, Type.EmptyTypes, null)
+            var parameterTypes = arguments.Select(argument => argument?.GetType()
+                ?? throw new KOSException("A typed, non-null argument is required for " + name)).ToArray();
+            var signature = name + "(" + string.Join(",", parameterTypes.Select(parameter => parameter.AssemblyQualifiedName)) + ")";
+            var method = Methods.GetOrAdd(Tuple.Create(target.GetType(), signature), key =>
+                key.Item1.GetMethod(name, Flags, null, parameterTypes, null)
                 ?? throw new KOSException("Unsupported MechJeb method: " + name));
-            return method.GetOrCreateMethodInvoker()(target, new object[0]);
+            return method.GetOrCreateMethodInvoker()(target, arguments);
         }
 
         public static void RequireFinite(double value, double minimum, double maximum, string name)

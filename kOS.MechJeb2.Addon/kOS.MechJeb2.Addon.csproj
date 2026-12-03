@@ -61,6 +61,8 @@
         <Compile Include="Utils\MechJebExtensions.cs"/>
         <Compile Include="Utils\ReflectionUtils.cs"/>
         <Compile Include="Utils\RuntimeBinding.cs"/>
+        <Compile Include="Utils\SmartAssControl.cs"/>
+        <Compile Include="Wrapeers\MechJebSmartAssWrapper.cs"/>
         <Compile Include="Utils\AscentAutopilotControl.cs"/>
         <Compile Include="Wrapeers\MechJebPsgWrapper.cs"/>
         <Compile Include="Utils\VesselUtils.cs"/>

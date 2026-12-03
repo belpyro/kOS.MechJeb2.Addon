@@ -682,5 +682,211 @@
     "name": "StageStats",
     "access": "getter",
     "valueType": "object"
+  },
+  {
+    "owner": "MuMech.MechJebModuleSmartASS",
+    "name": "srfHdg",
+    "access": "editable",
+    "valueType": "double"
+  },
+  {
+    "owner": "MuMech.MechJebModuleSmartASS",
+    "name": "srfPit",
+    "access": "editable",
+    "valueType": "double"
+  },
+  {
+    "owner": "MuMech.MechJebModuleSmartASS",
+    "name": "srfRol",
+    "access": "editable",
+    "valueType": "double"
+  },
+  {
+    "owner": "MuMech.MechJebModuleSmartASS",
+    "name": "srfVelYaw",
+    "access": "editable",
+    "valueType": "double"
+  },
+  {
+    "owner": "MuMech.MechJebModuleSmartASS",
+    "name": "srfVelPit",
+    "access": "editable",
+    "valueType": "double"
+  },
+  {
+    "owner": "MuMech.MechJebModuleSmartASS",
+    "name": "srfVelRol",
+    "access": "editable",
+    "valueType": "double"
+  },
+  {
+    "owner": "MuMech.MechJebModuleSmartASS",
+    "name": "rol",
+    "access": "editable",
+    "valueType": "double"
+  },
+  {
+    "owner": "MuMech.MechJebModuleSmartASS",
+    "name": "degreesPerSecond",
+    "access": "editable",
+    "valueType": "double"
+  },
+  {
+    "owner": "MuMech.MechJebModuleSmartASS",
+    "name": "forceRol",
+    "access": "getter",
+    "valueType": "bool"
+  },
+  {
+    "owner": "MuMech.MechJebModuleSmartASS",
+    "name": "forceRol",
+    "access": "setter",
+    "valueType": "bool"
+  },
+  {
+    "owner": "MuMech.MechJebModuleSmartASS",
+    "name": "forcePitch",
+    "access": "getter",
+    "valueType": "bool"
+  },
+  {
+    "owner": "MuMech.MechJebModuleSmartASS",
+    "name": "forcePitch",
+    "access": "setter",
+    "valueType": "bool"
+  },
+  {
+    "owner": "MuMech.MechJebModuleSmartASS",
+    "name": "forceYaw",
+    "access": "getter",
+    "valueType": "bool"
+  },
+  {
+    "owner": "MuMech.MechJebModuleSmartASS",
+    "name": "forceYaw",
+    "access": "setter",
+    "valueType": "bool"
+  },
+  {
+    "owner": "MuMech.MechJebModuleSmartASS",
+    "name": "autoDisableSmartASS",
+    "access": "getter",
+    "valueType": "bool"
+  },
+  {
+    "owner": "MuMech.MechJebModuleSmartASS",
+    "name": "autoDisableSmartASS",
+    "access": "setter",
+    "valueType": "bool"
+  },
+  {
+    "owner": "MuMech.MechJebModuleSmartASS",
+    "name": "smoothControl",
+    "access": "getter",
+    "valueType": "bool"
+  },
+  {
+    "owner": "MuMech.MechJebModuleSmartASS",
+    "name": "smoothControl",
+    "access": "setter",
+    "valueType": "bool"
+  },
+  {
+    "owner": "MuMech.MechJebModuleSmartASS",
+    "name": "target",
+    "access": "getter",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.MechJebModuleSmartASS",
+    "name": "target",
+    "access": "setter",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.MechJebModuleSmartASS",
+    "name": "mode",
+    "access": "getter",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.MechJebModuleSmartASS",
+    "name": "mode",
+    "access": "setter",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.MechJebModuleSmartASS",
+    "name": "advReference",
+    "access": "getter",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.MechJebModuleSmartASS",
+    "name": "advReference",
+    "access": "setter",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.MechJebModuleSmartASS",
+    "name": "advDirection",
+    "access": "getter",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.MechJebModuleSmartASS",
+    "name": "advDirection",
+    "access": "setter",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.MechJebModuleSmartASS",
+    "name": "TechLocked",
+    "access": "getter",
+    "valueType": "bool"
+  },
+  {
+    "owner": "MuMech.MechJebModuleSmartASS",
+    "name": "Engage",
+    "access": "method",
+    "parameters": "System.Boolean",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAttitudeController",
+    "name": "ReferenceAvailable",
+    "access": "method",
+    "parameters": "MuMech.AttitudeReference",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.MechJebCore",
+    "name": "SmartASS",
+    "access": "getter",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.MechJebCore",
+    "name": "Attitude",
+    "access": "getter",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.MechJebCore",
+    "name": "DeactivateControl",
+    "access": "getter",
+    "valueType": "bool"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAttitudeController",
+    "name": "Users",
+    "access": "getter",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.MechJebModuleSmartASS",
+    "name": "Dirty",
+    "valueType": "bool",
+    "access": "setter"
   }
 ]

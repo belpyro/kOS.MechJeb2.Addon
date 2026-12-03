@@ -40,6 +40,8 @@ namespace kOS.MechJeb2.Addon
             ));
             AddSuffix(new[] { "PSG", "PVG", "PSGASCENT" }, new NoArgsSuffix<MechJebPsgWrapper>(() =>
                 MechJebController.Instance.Psg));
+            AddSuffix(new[] { "SMARTASS", "SMARTACS" }, new NoArgsSuffix<MechJebSmartAssWrapper>(() =>
+                MechJebController.Instance.SmartAss));
             AddSuffix(new[] { "INFO" }, new NoArgsSuffix<MechJebInfoItemsWrapper>(() =>
                 MechJebController.Instance.InfoItems
             ));

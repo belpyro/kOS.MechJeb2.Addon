@@ -33,7 +33,10 @@ public static class InstalledApiTests
                 var access = contract["access"];
                 if (access == "method")
                 {
-                    var method = owner.GetMethod(contract["name"], Flags, null, Type.EmptyTypes, null);
+                    var parameterTypes = contract.TryGetValue("parameters", out var parameterNames)
+                        ? parameterNames.Split('|').Select(name => Type.GetType(name) ?? assembly.GetType(name, true)).ToArray()
+                        : Type.EmptyTypes;
+                    var method = owner.GetMethod(contract["name"], Flags, null, parameterTypes, null);
                     if (method == null) throw new Exception("Missing method: " + contract["name"]);
                     method.GetOrCreateMethodInvoker();
                     continue;
@@ -52,6 +55,10 @@ public static class InstalledApiTests
                 failures.Add(contract["owner"] + "." + contract["name"] + ": " + exception.Message);
             }
         }
+        var targetEnum = assembly.GetType("MuMech.MechJebModuleSmartASS+Target", true);
+        var nativeTargets = Enum.GetNames(targetEnum).Where(name => name != "AUTO").OrderBy(name => name).ToArray();
+        var addonTargets = new SmartAssControl(() => null).Targets.OrderBy(name => name).ToArray();
+        if (!nativeTargets.SequenceEqual(addonTargets)) failures.Add("SmartASS supported targets differ from the installed native enum.");
         // EditableDoubleMult stores SI/radians in Val and converts only its displayed text.
         var editableType = assembly.GetType("MuMech.EditableDoubleMult", true);
         var distance = Activator.CreateInstance(editableType, new object[] { 145000.0, 1000.0 });
