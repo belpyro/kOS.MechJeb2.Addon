@@ -57,6 +57,22 @@ Use `SETTARGET` when changing both apsides would temporarily violate the orderin
 
 Numbers must be finite and within the wrapper's accepted range. Aerodynamic/optimizer settings are native controls, not a guarantee of a feasible trajectory. `AUTOAERO` may let the simulator replace aerodynamic values. Shared ascent staging/thrust rules are exposed through `ASCENT`; they are distinct from the node executor's settings.
 
+Accepted numeric bounds are inclusive:
+
+| Suffixes | Range |
+|---|---|
+| `PERIAPSIS`, `APOAPSIS`, `BURNOUTALTITUDE` | 0…1e12 metres; apsides must also be ordered |
+| `PITCHSTARTHEIGHT` | 0…1e9 metres |
+| `PITCHRATE` | 0…180 degrees/second |
+| `MINCOAST`, `MAXCOAST` | 0…1e9 seconds; minimum must not exceed maximum |
+| `MINDELTAV` | 0…1e9 m/s |
+| `OPTIMIZERPAUSETIME`, `PRESTAGETIME`, `ULLAGELEADTIME` | 0…1e6 seconds |
+| `LIMITQALPHA` | 0…10000 in the native field's numeric convention |
+| `DRAGCOEFFICIENT` | 0…1e6 |
+| `REFERENCEAREA` | 0…1e12 m² |
+
+Angle ranges are listed in the target table above. Accepted bounds validate inputs; they do not prescribe useful vehicle settings.
+
 ## Telemetry
 
 | Suffix | Type | Meaning |

@@ -12,6 +12,10 @@ Cloud script checks use function/binding registries from those pinned DLLs and t
 
 `python3 tools/ci.py prepare` only prepares cached dependencies and project references. The Rider project can use those references or explicit `ReferenceRoot` / `LogSource` properties. Builds have no automatic GameData copy/delete target. `KSPRoot` no longer causes deployment.
 
+KSPBuildTools **0.0.5** supplies the compiled `Log.cs` helper. The current workflow invokes Roslyn through `tools/verify_local.py`; it does not use the KSPBuildTools SDK or its deployment targets.
+
+To try an unreleased build, open a successful **CI and Release** run for the desired main commit and download its `release-assets` Actions artifact. Unpack that artifact first, then extract the versioned mod ZIP inside it into KSP. The artifact also contains checksums, metadata and verification reports. Its source candidate version does not mean a public GitHub release or CKAN entry exists.
+
 ## Archive and CKAN
 
 The ZIP contains the addon DLL under `GameData/kOS.MechJeb2.Addon/Plugins/`, its `.version`, MIT license, dependency notices, documentation and examples. An embedded `kOS-MechJeb2.ckan` sits at the ZIP root and is excluded from installation. Its dependencies allow the existing GitHub NetKAN seed to read this release's requirements without changing older releases.
@@ -38,3 +42,5 @@ When upgrading a manual installation, remove the old `GameData/kOS.MechJeb2.Addo
 Publishing verifies downloaded build artifacts, creates/updates a draft release, uploads the four assets, verifies GitHub's SHA-256 digests and sizes, then makes the release public. A retry verifies an already published release rather than replacing its assets. A published asset mismatch fails the job.
 
 The setup stage does not create a release tag. Review and merge useful pull requests before the separately authorized publication step. CKAN indexing is performed by the external NetKAN service after publication; packaging/schema validation does not assert that a new release is already indexed.
+
+Before tagging, select the next patch version from the latest public release, align `version.txt`, source metadata, changelog and documentation, and require successful CI for that exact commit. The current helper generates release notes from `release.json` and fixed compatibility/validation text; it does not read the changelog or a custom Release Notes file. Final Release Notes must be prepared and connected to the publishing helper before the publication step.

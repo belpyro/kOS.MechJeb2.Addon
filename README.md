@@ -6,9 +6,9 @@ This revision targets **KSP 1.12.5**, **kOS 1.6.0.1** and **MechJeb 2.16.0.0 Dev
 
 ## Installation
 
-Install kOS and the matching MechJeb version first. Place `kOS.MechJeb2.Addon.dll` under `GameData/kOS.MechJeb2.Addon/Plugins/`. Keep one copy of the addon DLL. The vessel must have a running MechJeb core and a kOS processor. Technology and avionics requirements still apply.
+Install kOS and the matching MechJeb version first. Extract the package's `GameData` directory into the KSP directory, so the DLL is at `GameData/kOS.MechJeb2.Addon/Plugins/kOS.MechJeb2.Addon.dll`. Keep one copy of the addon DLL. The vessel must have a running MechJeb core and a kOS processor. Technology and avionics requirements still apply.
 
-Version **0.1.0** is prepared for release with the PSG/SmartASS changes. Use a release that explicitly includes them; the older v0.0.4 download does not provide this API.
+This documentation describes the **unreleased main branch**, including PSG, SmartASS, expanded maneuver planning and stage statistics. The latest published release, [v0.0.4](https://github.com/belpyro/kOS.MechJeb2.Addon/releases/tag/v0.0.4), does not provide these additions. Until the next release is published, use a verified Actions build as described in [Build and release packages](docs/Release.md#build-and-verification).
 
 For CKAN, enable the optional MechJeb development repository: `https://ksp.sarbian.com/ckan/MechJeb2-ci.tar.gz`. The package preserves the existing CKAN identifier `kOS-MechJeb2` and requires exactly `kOS` version `1:1.6.0.1` and `MechJeb2-dev` version `2.16.0.0-2128`. Dependencies are installed separately. For a manual upgrade, remove the old root-level addon DLL before extracting the new package.
 
@@ -50,7 +50,7 @@ This example reads status. [Examples/Status.ks](Examples/Status.ks) also guards 
 - [SmartASS API and controller handoff](docs/SmartASS.md)
 - [Maneuver operations and explicit timing](docs/ManeuverPlanner.md)
 - [Stage statistics, segment indices and snapshot freshness](docs/StageStats.md)
-- [Existing wrappers and telemetry reference](docs/API.md)
+- [Core, vessel, INFO, ascent and node reference](docs/API.md)
 - [Compatibility changes and limitations](docs/Compatibility.md)
 - [Testing and local verification](docs/Testing.md)
 - [Build, GitHub Actions and CKAN packages](docs/Release.md)

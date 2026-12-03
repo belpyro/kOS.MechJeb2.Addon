@@ -1,6 +1,8 @@
 # Changelog
 
-## 0.1.0
+## 0.1.0 (unreleased candidate)
+
+This is the current source candidate version, not a published release. The final incremental release version will be aligned with the latest public tag before publication.
 
 - Target KSP 1.12.5, kOS 1.6.0.1 and MechJeb 2.16.0.0 Dev #2128.
 - Add PSG ascent controls and telemetry through `PSG`, `PVG` and `PSGASCENT`.

@@ -26,9 +26,13 @@ A pair exposes `STAGE` (the requested **segment index**), `VACUUM` / `VAC`, and 
 | Mass | `STARTMASS`, `ENDMASS`, `STAGEDMASS`, `RESOURCEMASS`, `CONTROLLABLEMASS` |
 | RCS | `MAXRCSDELTAV`, `MINRCSDELTAV`, `RCSISP`, `RCSDELTATIME`, `RCSTHRUST`, `RCSMASS`, `RCSSTARTTMR`, `RCSENDTMR`, `RCSULLAGETIME` |
 
-Values pass through from MechJebLib without conversion. Delta-v is in m/s, Isp and durations are in seconds. Mass and thrust retain native simulation units; do not assume the same scaling as the `INFO` wrapper. Methods requiring parameters, such as native TWR calculations, and non-numeric data such as engine signatures are not exposed.
+Values pass through from MechJebLib without conversion. In Dev #2128, delta-v is in m/s, Isp and durations are in seconds, mass is in tonnes and thrust is in kN. `MAXACCEL`, `RCSSTARTTMR` and `RCSENDTMR` are in m/s²; the two TMR fields are thrust-to-mass ratios, not dimensionless TWR. `STARTTIME` is elapsed simulation time, whereas `VACT` and `ATMOT` are universal times. Unlike FuelStats thrust, `INFO:CURRENTTHRUST`, `INFO:MAXTHRUST`, `INFO:MINTHRUST` and `INFO:RCSTHRUST` use newtons.
+
+Methods requiring parameters, such as native TWR calculations, and non-numeric data such as engine signatures are not exposed. The native units follow the pinned [simulation builder](https://github.com/MuMech/MechJeb2/blob/9be14a31e82eb9aab66785e6f4ea0c3f05e101c3/MechJebLibBindings/FuelFlowSimulation/SimVesselBuilder.cs) and [fuel-flow simulation](https://github.com/MuMech/MechJeb2/blob/9be14a31e82eb9aab66785e6f4ea0c3f05e101c3/MechJebLib/FuelFlowSimulation/FuelFlowSimulation.cs).
 
 A KSP stage may produce multiple fuel-flow segments, including bookkeeping segments aligning atmospheric and vacuum results. **The lookup index is not a KSP inverse-stage number.** Read `KSPSTAGE` to identify a segment's native stage. Summing or grouping segments requires handling this distinction.
+
+Index zero is not a request for the current stage. MechJeb reverses generated segments before publishing its lists; use `KSPSTAGE` and `STARTTIME` to interpret their order.
 
 Pairs and FuelStats objects are live views. Retaining one does not freeze a simulation snapshot: later reads use the current master core and the same segment index. After vessel or stage-plan changes, that index can refer to different data or become invalid. Copy individual numeric values if a script needs a stable record.
 

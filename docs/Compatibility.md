@@ -35,6 +35,8 @@ MechJeb also has its own native kOS integration in this development build. This 
 
 SmartASS uses the native module's shared attitude request. Its target and settings are shared with the GUI. Engagement guards detect native ascent/node execution before the next attitude tick and detect foreign attitude users. These guards do not coordinate independent kOS steering, SAS or unrelated flight-control mods.
 
+`NODE:ENABLED = FALSE` calls the executor's shared native Abort and clears all executor users, including GUI users. This differs from ASCENT/PSG stopping. `NODE:STATE` exposes Dev #2128's six states (`INITIAL_WARP`, `ALIGNING`, `WARPING`, `LEAD`, `BURN`, `IDLE`); an idle/stopped executor does not prove a successful maneuver. See [Node executor](API.md#node-executor-addonsmjnode).
+
 PSG settings require an editable native plan. Full stage/coast-plan editing, timed launch windows, rendezvous launches and live-flight trajectory quality are outside the current API. The installed native plan remains authoritative; `RESETPLAN()` can replace its custom choices.
 
 Tests establish managed API compatibility, units, validation and controller arbitration. They do not establish flight feasibility, optimizer convergence, UI rendering or control performance in a running KSP session. See [Testing](Testing.md).
