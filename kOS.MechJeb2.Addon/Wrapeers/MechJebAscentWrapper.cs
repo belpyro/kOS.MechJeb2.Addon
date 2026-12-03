@@ -257,13 +257,13 @@ namespace kOS.MechJeb2.Addon.Wrapeers
                     },
                     "Booster TWR threshold fraction for dropping solids"));
 
-            // Clamp AutoStage thrust percent
+            // Available thrust fraction required to release launch clamps.
             AddSuffix(new[] { "CLAMPAUTOSTAGETHRUSTPCT", "CLAMPTHRUST" },
                 new ClampSetSuffix<ScalarDoubleValue>(
                     () => GetClampAutoStageThrustPct(StagingController),
                     value => SetClampAutoStageThrustPct(StagingController, value),
                     min: 0, max: 1, stepIncrement: 0f,
-                    "Minimum thrust percent required to auto-stage"));
+                    "Available thrust fraction required to release launch clamps (0 to 1)"));
             // --- Classic orbit target: inclination ---
             AddSuffix(new[] { "DESIREDINCLINATION", "INC" },
                 new SetSuffix<ScalarDoubleValue>(

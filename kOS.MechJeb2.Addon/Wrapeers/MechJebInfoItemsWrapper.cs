@@ -225,7 +225,7 @@ namespace kOS.MechJeb2.Addon.Wrapeers
             AddSuffix(new[] { "ACCELERATION", "A" },
                 new NoArgsSuffix<ScalarDoubleValue>(
                     () => new ScalarDoubleValue(Acceleration(getModule())),
-                    "Net acceleration"));
+                    "Vessel g-force in g"));
 
             // ===== Atmosphere / drag =====
             AddSuffix(new[] { "ATMPRESSUREKPA", "P_KPA" },

@@ -20,7 +20,7 @@ namespace kOS.MechJeb2.Addon.Wrapeers
         // Internal enabled property getter
         private Func<object, bool> _getEnabled;
 
-        // State property getter (WARPALIGN, LEAD, BURN, IDLE)
+        // Native state enum getter for the validated MechJeb development build.
         private Func<object, object> _getState;
 
         protected override void BindObject()
@@ -30,7 +30,7 @@ namespace kOS.MechJeb2.Addon.Wrapeers
 
             _getEnabled = Member(nodeExecutor, "Enabled").GetProp<bool>();
 
-            // Bind State property (returns enum: WARPALIGN, LEAD, BURN, IDLE)
+            // Bind the native State field without translating its enum identifiers.
             _getState = Member(nodeExecutor, "State").GetField<object>();
 
             // Bind to ExecuteOneNode and Abort methods
@@ -56,7 +56,7 @@ namespace kOS.MechJeb2.Addon.Wrapeers
 
             AddSuffix("STATE",
                 new Suffix<StringValue>(() => State,
-                    "Current executor state: WARPALIGN, LEAD, BURN, or IDLE"));
+                    "Current executor state: INITIAL_WARP, ALIGNING, WARPING, LEAD, BURN, or IDLE"));
 
             AddSuffix(new[] { "AUTOWARP", "WARP" },
                 new SetSuffix<BooleanValue>(
