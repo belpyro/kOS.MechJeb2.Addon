@@ -30,6 +30,12 @@ namespace kOS.MechJeb2.Addon.Wrapeers
                 new TwoArgsSuffix<BooleanValue, ScalarValue, StringValue>(
                     Lan,
                     "Change longitude of ascending node. Params: targetLan (degrees), timeRef (APOAPSIS, PERIAPSIS, X_FROM_NOW)"));
+
+            // *TIMED variant - for X_FROM_NOW with explicit seconds (thread-safe)
+            AddSuffix("ECCENTRICITYTIMED",
+                new ThreeArgsSuffix<BooleanValue, ScalarValue, StringValue, ScalarValue>(
+                    EccentricityWithTime,
+                    "Change eccentricity with X_FROM_NOW seconds"));
         }
 
         private BooleanValue Eccentricity(ScalarValue newEcc, StringValue timeRef)
@@ -43,14 +49,26 @@ namespace kOS.MechJeb2.Addon.Wrapeers
 
         private BooleanValue Longitude(ScalarValue targetLongDegrees, StringValue timeRef)
         {
-            // Use the native kOS longitude override; do not change the selected position target.
+            // Use the native longitude override without changing the selected target.
             return ExecuteOperationWithTargetLongitude("OperationLongitude", (double)targetLongDegrees, timeRef);
         }
 
         private BooleanValue Lan(ScalarValue targetLanDegrees, StringValue timeRef)
         {
-            // Use the native kOS longitude override; preserve target-controller state.
+            // Use the native longitude override without changing the selected target.
             return ExecuteOperationWithTargetLongitude("OperationLan", (double)targetLanDegrees, timeRef);
+        }
+
+        // ============================================================================
+        // *TIMED variants - thread-safe X_FROM_NOW support
+        // ============================================================================
+
+        private BooleanValue EccentricityWithTime(ScalarValue newEcc, StringValue timeRef, ScalarValue xFromNowSeconds)
+        {
+            return ExecuteOperation("OperationEccentricity", timeRef, op =>
+            {
+                SetEditableOnOperation(op, "NewEcc", (double)newEcc);
+            }, (double)xFromNowSeconds);
         }
     }
 }
