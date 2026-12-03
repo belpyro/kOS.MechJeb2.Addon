@@ -8,7 +8,7 @@ This revision targets **KSP 1.12.5**, **kOS 1.6.0.1** and **MechJeb 2.16.0.0 Dev
 
 Install kOS and the matching MechJeb version first. Extract the package's `GameData` directory into the KSP directory, so the DLL is at `GameData/kOS.MechJeb2.Addon/Plugins/kOS.MechJeb2.Addon.dll`. Keep one copy of the addon DLL. The vessel must have a running MechJeb core and a kOS processor. Technology and avionics requirements still apply.
 
-This documentation describes the **unreleased main branch**, including PSG, SmartASS, expanded maneuver planning and stage statistics. The latest published release, [v0.0.4](https://github.com/belpyro/kOS.MechJeb2.Addon/releases/tag/v0.0.4), does not provide these additions. Until the next release is published, use a verified Actions build as described in [Build and release packages](docs/Release.md#build-and-verification).
+This documentation covers **0.0.5**, including PSG, SmartASS, expanded maneuver planning and stage statistics. The earlier [v0.0.4](https://github.com/belpyro/kOS.MechJeb2.Addon/releases/tag/v0.0.4) download does not provide these additions. Use a matching release asset, or a verified Actions build for an unpublished version; see [Build and release packages](docs/Release.md#build-and-verification).
 
 For CKAN, enable the optional MechJeb development repository: `https://ksp.sarbian.com/ckan/MechJeb2-ci.tar.gz`. The package preserves the existing CKAN identifier `kOS-MechJeb2` and requires exactly `kOS` version `1:1.6.0.1` and `MechJeb2-dev` version `2.16.0.0-2128`. Dependencies are installed separately. For a manual upgrade, remove the old root-level addon DLL before extracting the new package.
 
