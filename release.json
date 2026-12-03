@@ -68,6 +68,14 @@
     {
       "source": "docs/Release.md",
       "destination": "GameData/kOS.MechJeb2.Addon/docs/Release.md"
+    },
+    {
+      "source": "docs/ManeuverPlanner.md",
+      "destination": "GameData/kOS.MechJeb2.Addon/docs/ManeuverPlanner.md"
+    },
+    {
+      "source": "docs/StageStats.md",
+      "destination": "GameData/kOS.MechJeb2.Addon/docs/StageStats.md"
     }
   ]
 }

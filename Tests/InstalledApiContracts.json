@@ -888,5 +888,497 @@
     "name": "Dirty",
     "valueType": "bool",
     "access": "setter"
+  },
+  {
+    "owner": "MuMech.MechJebModuleManeuverPlanner",
+    "name": "_operation",
+    "access": "static-field",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.ComputerModule",
+    "name": "Core",
+    "access": "getter",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.ComputerModule",
+    "name": "Vessel",
+    "access": "getter",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.ComputerModule",
+    "name": "Orbit",
+    "access": "getter",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.ComputerModule",
+    "name": "VesselState",
+    "access": "getter",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.VesselState",
+    "name": "Time",
+    "access": "getter",
+    "valueType": "double"
+  },
+  {
+    "owner": "MuMech.MechJebCore",
+    "name": "GetComputerModule",
+    "access": "method",
+    "valueType": "object",
+    "parameters": "System.String"
+  },
+  {
+    "owner": "MuMech.VesselExtensions",
+    "name": "PlaceManeuverNode",
+    "access": "method",
+    "valueType": "object",
+    "parameters": "Vessel|Orbit|Vector3d|System.Double"
+  },
+  {
+    "owner": "MuMech.Operation",
+    "name": "MakeNodes",
+    "access": "method",
+    "valueType": "object",
+    "parameters": "Orbit|System.Double|MuMech.MechJebModuleTargetController"
+  },
+  {
+    "owner": "MuMech.Operation",
+    "name": "GetName",
+    "access": "method",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.Operation",
+    "name": "GetErrorMessage",
+    "access": "method",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.OperationPeriapsis",
+    "name": "_timeSelector",
+    "access": "getter",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.OperationPeriapsis",
+    "name": "NewPeA",
+    "access": "editable",
+    "valueType": "double"
+  },
+  {
+    "owner": "MuMech.OperationApoapsis",
+    "name": "_timeSelector",
+    "access": "getter",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.OperationApoapsis",
+    "name": "NewApA",
+    "access": "editable",
+    "valueType": "double"
+  },
+  {
+    "owner": "MuMech.OperationEllipticize",
+    "name": "_timeSelector",
+    "access": "getter",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.OperationEllipticize",
+    "name": "NewPeA",
+    "access": "editable",
+    "valueType": "double"
+  },
+  {
+    "owner": "MuMech.OperationEllipticize",
+    "name": "NewApA",
+    "access": "editable",
+    "valueType": "double"
+  },
+  {
+    "owner": "MuMech.OperationSemiMajor",
+    "name": "_timeSelector",
+    "access": "getter",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.OperationSemiMajor",
+    "name": "NewSma",
+    "access": "editable",
+    "valueType": "double"
+  },
+  {
+    "owner": "MuMech.OperationEccentricity",
+    "name": "_timeSelector",
+    "access": "getter",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.OperationEccentricity",
+    "name": "NewEcc",
+    "access": "editable",
+    "valueType": "double"
+  },
+  {
+    "owner": "MuMech.OperationInclination",
+    "name": "_timeSelector",
+    "access": "getter",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.OperationInclination",
+    "name": "NewInc",
+    "access": "editable",
+    "valueType": "double"
+  },
+  {
+    "owner": "MuMech.OperationLambert",
+    "name": "_timeSelector",
+    "access": "getter",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.OperationLambert",
+    "name": "InterceptInterval",
+    "access": "editable",
+    "valueType": "double"
+  },
+  {
+    "owner": "MuMech.OperationCircularize",
+    "name": "_timeSelector",
+    "access": "getter",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.OperationLongitude",
+    "name": "_timeSelector",
+    "access": "getter",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.OperationLongitude",
+    "name": "LongitudeOverride",
+    "access": "getter",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.OperationLongitude",
+    "name": "LongitudeOverride",
+    "access": "setter",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.OperationLan",
+    "name": "_timeSelector",
+    "access": "getter",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.OperationLan",
+    "name": "LongitudeOverride",
+    "access": "getter",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.OperationLan",
+    "name": "LongitudeOverride",
+    "access": "setter",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.OperationPlane",
+    "name": "_timeSelector",
+    "access": "getter",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.OperationKillRelVel",
+    "name": "_timeSelector",
+    "access": "getter",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.TimeSelector",
+    "name": "_allowedTimeRef",
+    "access": "getter",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.TimeSelector",
+    "name": "LeadTime",
+    "access": "getter",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.TimeSelector",
+    "name": "_currentTimeRef",
+    "access": "setter",
+    "valueType": "int"
+  },
+  {
+    "owner": "MuMech.TimeSelector",
+    "name": "LeadTime",
+    "access": "editable",
+    "valueType": "double"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAscentMenu",
+    "name": "_lastPSGSettingsEnabled",
+    "access": "setter",
+    "valueType": "bool"
+  },
+  {
+    "owner": "MuMech.MechJebModuleStageStats",
+    "name": "AtmoStats",
+    "access": "getter",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.MechJebModuleStageStats",
+    "name": "VacStats",
+    "access": "getter",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.MechJebModuleStageStats",
+    "name": "AtmoR",
+    "access": "getter",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.MechJebModuleStageStats",
+    "name": "VacR",
+    "access": "getter",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.MechJebModuleStageStats",
+    "name": "AtmoV",
+    "access": "getter",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.MechJebModuleStageStats",
+    "name": "VacV",
+    "access": "getter",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.MechJebModuleStageStats",
+    "name": "AtmoU",
+    "access": "getter",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.MechJebModuleStageStats",
+    "name": "VacU",
+    "access": "getter",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.MechJebModuleStageStats",
+    "name": "AtmoT",
+    "access": "getter",
+    "valueType": "double"
+  },
+  {
+    "owner": "MuMech.MechJebModuleStageStats",
+    "name": "VacT",
+    "access": "getter",
+    "valueType": "double"
+  },
+  {
+    "owner": "MechJebLib.Primitives.V3",
+    "name": "x",
+    "access": "getter",
+    "valueType": "double",
+    "assembly": "MechJebLib.dll"
+  },
+  {
+    "owner": "MechJebLib.Primitives.V3",
+    "name": "y",
+    "access": "getter",
+    "valueType": "double",
+    "assembly": "MechJebLib.dll"
+  },
+  {
+    "owner": "MechJebLib.Primitives.V3",
+    "name": "z",
+    "access": "getter",
+    "valueType": "double",
+    "assembly": "MechJebLib.dll"
+  },
+  {
+    "owner": "MechJebLib.FuelFlowSimulation.FuelStats",
+    "name": "DeltaTime",
+    "access": "getter",
+    "valueType": "double",
+    "assembly": "MechJebLib.dll"
+  },
+  {
+    "owner": "MechJebLib.FuelFlowSimulation.FuelStats",
+    "name": "DeltaV",
+    "access": "getter",
+    "valueType": "double",
+    "assembly": "MechJebLib.dll"
+  },
+  {
+    "owner": "MechJebLib.FuelFlowSimulation.FuelStats",
+    "name": "EndMass",
+    "access": "getter",
+    "valueType": "double",
+    "assembly": "MechJebLib.dll"
+  },
+  {
+    "owner": "MechJebLib.FuelFlowSimulation.FuelStats",
+    "name": "Isp",
+    "access": "getter",
+    "valueType": "double",
+    "assembly": "MechJebLib.dll"
+  },
+  {
+    "owner": "MechJebLib.FuelFlowSimulation.FuelStats",
+    "name": "KSPStage",
+    "access": "getter",
+    "valueType": "int",
+    "assembly": "MechJebLib.dll"
+  },
+  {
+    "owner": "MechJebLib.FuelFlowSimulation.FuelStats",
+    "name": "StagedMass",
+    "access": "getter",
+    "valueType": "double",
+    "assembly": "MechJebLib.dll"
+  },
+  {
+    "owner": "MechJebLib.FuelFlowSimulation.FuelStats",
+    "name": "StartMass",
+    "access": "getter",
+    "valueType": "double",
+    "assembly": "MechJebLib.dll"
+  },
+  {
+    "owner": "MechJebLib.FuelFlowSimulation.FuelStats",
+    "name": "StartTime",
+    "access": "getter",
+    "valueType": "double",
+    "assembly": "MechJebLib.dll"
+  },
+  {
+    "owner": "MechJebLib.FuelFlowSimulation.FuelStats",
+    "name": "Thrust",
+    "access": "getter",
+    "valueType": "double",
+    "assembly": "MechJebLib.dll"
+  },
+  {
+    "owner": "MechJebLib.FuelFlowSimulation.FuelStats",
+    "name": "MinThrust",
+    "access": "getter",
+    "valueType": "double",
+    "assembly": "MechJebLib.dll"
+  },
+  {
+    "owner": "MechJebLib.FuelFlowSimulation.FuelStats",
+    "name": "MaxThrust",
+    "access": "getter",
+    "valueType": "double",
+    "assembly": "MechJebLib.dll"
+  },
+  {
+    "owner": "MechJebLib.FuelFlowSimulation.FuelStats",
+    "name": "SpoolUpTime",
+    "access": "getter",
+    "valueType": "double",
+    "assembly": "MechJebLib.dll"
+  },
+  {
+    "owner": "MechJebLib.FuelFlowSimulation.FuelStats",
+    "name": "MaxRcsDeltaV",
+    "access": "getter",
+    "valueType": "double",
+    "assembly": "MechJebLib.dll"
+  },
+  {
+    "owner": "MechJebLib.FuelFlowSimulation.FuelStats",
+    "name": "MinRcsDeltaV",
+    "access": "getter",
+    "valueType": "double",
+    "assembly": "MechJebLib.dll"
+  },
+  {
+    "owner": "MechJebLib.FuelFlowSimulation.FuelStats",
+    "name": "RcsISP",
+    "access": "getter",
+    "valueType": "double",
+    "assembly": "MechJebLib.dll"
+  },
+  {
+    "owner": "MechJebLib.FuelFlowSimulation.FuelStats",
+    "name": "RcsDeltaTime",
+    "access": "getter",
+    "valueType": "double",
+    "assembly": "MechJebLib.dll"
+  },
+  {
+    "owner": "MechJebLib.FuelFlowSimulation.FuelStats",
+    "name": "RcsThrust",
+    "access": "getter",
+    "valueType": "double",
+    "assembly": "MechJebLib.dll"
+  },
+  {
+    "owner": "MechJebLib.FuelFlowSimulation.FuelStats",
+    "name": "RcsMass",
+    "access": "getter",
+    "valueType": "double",
+    "assembly": "MechJebLib.dll"
+  },
+  {
+    "owner": "MechJebLib.FuelFlowSimulation.FuelStats",
+    "name": "RcsStartTMR",
+    "access": "getter",
+    "valueType": "double",
+    "assembly": "MechJebLib.dll"
+  },
+  {
+    "owner": "MechJebLib.FuelFlowSimulation.FuelStats",
+    "name": "RcsEndTMR",
+    "access": "getter",
+    "valueType": "double",
+    "assembly": "MechJebLib.dll"
+  },
+  {
+    "owner": "MechJebLib.FuelFlowSimulation.FuelStats",
+    "name": "RcsUllageTime",
+    "access": "getter",
+    "valueType": "double",
+    "assembly": "MechJebLib.dll"
+  },
+  {
+    "owner": "MechJebLib.FuelFlowSimulation.FuelStats",
+    "name": "ControllableMass",
+    "access": "getter",
+    "valueType": "double",
+    "assembly": "MechJebLib.dll"
+  },
+  {
+    "owner": "MechJebLib.FuelFlowSimulation.FuelStats",
+    "name": "MaxAccel",
+    "access": "getter",
+    "valueType": "double",
+    "assembly": "MechJebLib.dll"
+  },
+  {
+    "owner": "MechJebLib.FuelFlowSimulation.FuelStats",
+    "name": "ResourceMass",
+    "access": "getter",
+    "valueType": "double",
+    "assembly": "MechJebLib.dll"
   }
 ]

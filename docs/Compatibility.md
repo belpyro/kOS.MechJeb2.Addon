@@ -22,6 +22,10 @@ Validation runs outside KSP on macOS/Mono using copied installed managed DLLs. N
 - `INFO:TIMETOIMPACT` / `IMPACT` and `INFO:SUICIDEBURNCOUNTDOWN` / `SBC` return descriptive `Unavailable:` strings because the corresponding native predictions were removed. They must not be used as numeric landing inputs.
 - Renamed native vessel/info members are mapped behind existing suffixes. The historical `ATMDESITYDRAG` spelling remains for script compatibility and reads the current drag force in kN. `DRAGCOEF` reads the current vessel drag coefficient.
 - Wrapper initialization is lazy and independent. An unsupported optional wrapper does not prevent unrelated wrappers from initializing. Bound delegates resolve the current core instance rather than retaining the first vessel.
+- Missing optional field/property bindings keep unrelated suffixes usable. Accessing a dependent suffix raises a descriptive error instead of returning a fabricated value. The suffix can still appear in `HASSUFFIX`; availability of a wrapper does not guarantee every optional member exists. Required members and type errors still fail explicitly.
+- Ascent mode changes synchronize the native GUI PSG settings flag, including same-mode requests, while preserving active-ascent guards and ownership.
+- Maneuver planning adds orbital/rendezvous operations and explicit timing; see [Maneuver planner](ManeuverPlanner.md). Time-reference availability is operation-specific.
+- `STAGESTATS` exposes fuel-flow segment indices and live views of asynchronous simulation results; see [Stage statistics](StageStats.md). Segment indices are not inverse-stage numbers.
 
 MechJeb also has its own native kOS integration in this development build. This project's entry point remains `ADDONS:MJ`; its suffixes and ownership rules are documented here. They are not interchangeable with another addon's namespace.
 

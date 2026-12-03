@@ -41,11 +41,15 @@ This example reads status. [Examples/Status.ks](Examples/Status.ks) also guards 
 | `PSG`, `PVG`, `PSGASCENT` | PSG targets, optimizer controls, plan requests and guidance state |
 | `SMARTASS`, `SMARTACS` | Shared native SmartASS targets, angles and steering state |
 | `PLANNER`, `MANEUVERPLANNER` | Maneuver planning |
+| `STAGESTATS`, `SS` | Native vacuum/atmosphere fuel-flow segment statistics |
+| `STAGEDELTAV(index)` | Shortcut to a vacuum/atmosphere FuelStats pair |
 | `NODE`, `NODEEXECUTOR` | Maneuver execution |
 | `VERSION` | Addon assembly version |
 
 - [PSG API and ascent workflow](docs/PSG.md)
 - [SmartASS API and controller handoff](docs/SmartASS.md)
+- [Maneuver operations and explicit timing](docs/ManeuverPlanner.md)
+- [Stage statistics, segment indices and snapshot freshness](docs/StageStats.md)
 - [Existing wrappers and telemetry reference](docs/API.md)
 - [Compatibility changes and limitations](docs/Compatibility.md)
 - [Testing and local verification](docs/Testing.md)

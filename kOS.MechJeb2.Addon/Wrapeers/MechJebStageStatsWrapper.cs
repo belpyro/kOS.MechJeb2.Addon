@@ -130,7 +130,7 @@ namespace kOS.MechJeb2.Addon.Wrapeers
         private Vector ToVector(object v3)
         {
             // Match MechJeb's V3ToWorldRotated: swizzle .xzy then multiply by Planetarium rotation.
-            var swizzled = new Vector3d(_v3X(v3), _v3Z(v3), _v3Y(v3));
+            var swizzled = new Vector3d { x = _v3X(v3), y = _v3Z(v3), z = _v3Y(v3) };
             if (_worldRotation == null && ReferenceEquals(Planetarium.fetch, null))
                 throw new KOSException("World rotation is unavailable outside a loaded KSP universe.");
             var rotated = _worldRotation == null ? Planetarium.fetch.rotation * swizzled : _worldRotation(swizzled);

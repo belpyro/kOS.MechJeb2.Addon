@@ -220,7 +220,7 @@ public sealed class FixtureInfo
 }
 public sealed class FixtureNode { public bool Autowarp = true; }
 public sealed class FixtureStageStats { public int Requests; public void RequestUpdate() { Requests++; } }
-public sealed class FixtureCore
+public class FixtureCore
 {
     public FixtureClassic Classic = new FixtureClassic();
     public FixturePsg PSGAutopilot = new FixturePsg();

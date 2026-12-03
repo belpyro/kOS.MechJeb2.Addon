@@ -9,6 +9,7 @@ The verification target is the installed KSP 1.12.5 / kOS 1.6.0.1 / MechJeb Dev 
 | `ManagedTests.cs` | Ascent ownership, vessel changes, PSG target validation, radians/degrees conversion, plan requests and repaired Classic/telemetry bindings |
 | `SmartAssTests.cs` | Native target coverage, axis settings, input validation, saved settings, foreign-controller arbitration, OFF isolation and vessel changes |
 | `IntegrationTests.cs` | PSG/SmartASS handoff through the installed kOS CPU argument stack and suffix invocation machinery, argument order/count, shared GUI users and changed cores |
+| `PullRequestTests.cs` | Planner dispatch/timing, four-argument suffixes, node/longitude error paths; native FuelStats fields, indexing, freshness, vectors and changed cores; optional-member failures and ascent GUI synchronization |
 | `InstalledApiTests.cs` + `InstalledApiContracts.json` | Actual installed MechJeb field/property/method delegates, exact typed methods, native target enum coverage and real editable-unit conversions |
 | `ScriptCompilerTests.cs` | All repository `.ks` files and all `ks`/`kerboscript` Markdown examples compiled by installed `kOS.Safe` with function and binding registries supplied and `AllowClobberBuiltins = false` |
 

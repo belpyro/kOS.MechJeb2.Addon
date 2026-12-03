@@ -29,14 +29,21 @@ public static class InstalledApiTests
         {
             try
             {
-                var owner = assembly.GetType(contract["owner"], true);
+                var ownerAssembly = contract.TryGetValue("assembly", out var assemblyName)
+                    ? Assembly.LoadFrom(Path.Combine(Path.GetDirectoryName(arguments[0]), assemblyName)) : assembly;
+                var owner = ownerAssembly.GetType(contract["owner"], true);
                 var access = contract["access"];
+                if (access == "static-field")
+                {
+                    var field = owner.GetField(contract["name"], BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+                    if (field == null || !field.FieldType.IsArray) throw new Exception("Missing native operation array.");
+                    continue;
+                }
                 if (access == "method")
                 {
-                    var parameterTypes = contract.TryGetValue("parameters", out var parameterNames)
-                        ? parameterNames.Split('|').Select(name => Type.GetType(name) ?? assembly.GetType(name, true)).ToArray()
-                        : Type.EmptyTypes;
-                    var method = owner.GetMethod(contract["name"], Flags, null, parameterTypes, null);
+                    var parameterNames = contract.TryGetValue("parameters", out var names) ? names.Split('|') : new string[0];
+                    var method = owner.GetMethods(Flags | BindingFlags.Static).SingleOrDefault(candidate =>
+                        candidate.Name == contract["name"] && candidate.GetParameters().Select(parameter => parameter.ParameterType.FullName).SequenceEqual(parameterNames));
                     if (method == null) throw new Exception("Missing method: " + contract["name"]);
                     method.GetOrCreateMethodInvoker();
                     continue;

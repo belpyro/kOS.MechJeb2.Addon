@@ -111,7 +111,7 @@ namespace kOS.MechJeb2.Addon.Wrapeers
         }
 
         // ============================================================================
-        // *TIMED variants - thread-safe X_FROM_NOW support
+        // *TIMED variants - explicit X_FROM_NOW delay
         // ============================================================================
 
         private BooleanValue ChangePeriapsisWithTime(ScalarValue altitude, StringValue timeRef, ScalarValue xFromNowSeconds)

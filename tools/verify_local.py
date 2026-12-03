@@ -103,6 +103,7 @@ def main():
     test_sources = [source_path for source_path in sources if source_path.name != "AssemblyInfo.cs"]
     suites = {"ManagedTests": ["ManagedTests.cs"], "SmartAssTests": ["ManagedTests.cs", "SmartAssTests.cs"],
               "IntegrationTests": ["ManagedTests.cs", "SmartAssTests.cs", "IntegrationTests.cs"],
+              "PullRequestTests": ["ManagedTests.cs", "SmartAssTests.cs", "IntegrationTests.cs", "PullRequestTests.cs"],
               "InstalledApiTests": ["InstalledApiTests.cs"]}
     for suite, filenames in suites.items():
         executable = builds / (suite + ".exe")

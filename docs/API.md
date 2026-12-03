@@ -484,7 +484,7 @@ set asc:autowarp              to true.
 
 ### Maneuver planner (`ADDONS:MJ:PLANNER`)
 
-This wrapper provides access to MechJeb's maneuver planner operations for creating maneuver nodes.
+This wrapper creates maneuver nodes through native MechJeb operations. See [Maneuver planner](ManeuverPlanner.md) for all orbital/rendezvous and explicit timing suffixes, operation-specific time references and error behavior.
 
 #### Getting the wrapper
 
@@ -499,7 +499,8 @@ set planner to mj:planner.
 
 | Suffix       | Type | Description                                   |
 |--------------|------|-----------------------------------------------|
-| `OPERATIONS` | List | List of all available MechJeb operation names |
+| `OPERATIONS` | List | Native operation display names (can be localized) |
+| `OPERATIONIDS` | List | Stable native operation class identifiers |
 
 ---
 
@@ -517,21 +518,7 @@ set planner to mj:planner.
 
 #### TimeRef values
 
-| Value             | Description                              |
-|-------------------|------------------------------------------|
-| `APOAPSIS`        | At next apoapsis                         |
-| `PERIAPSIS`       | At next periapsis                        |
-| `X_FROM_NOW`      | After specified time                     |
-| `EQ_ASCENDING`    | At equatorial ascending node             |
-| `EQ_DESCENDING`   | At equatorial descending node            |
-| `EQ_NEAREST_AD`   | At nearest equatorial node               |
-| `EQ_HIGHEST_AD`   | At highest equatorial node               |
-| `REL_ASCENDING`   | At relative ascending node (with target) |
-| `REL_DESCENDING`  | At relative descending node (with target)|
-| `REL_NEAREST_AD`  | At nearest relative node                 |
-| `REL_HIGHEST_AD`  | At highest relative node                 |
-| `CLOSEST_APPROACH`| At closest approach to target            |
-| `COMPUTED`        | MechJeb calculated optimal timing        |
+Only the references listed for each operation in [Maneuver planner](ManeuverPlanner.md#timing) are accepted. `X_FROM_NOW` retains the native GUI lead time; the nine `TIMED` suffixes take an explicit final delay in seconds. `ALTITUDE` uses the operation's GUI timing-altitude setting.
 
 ---
 

@@ -86,6 +86,7 @@ namespace kOS.MechJeb2.Addon.Wrapeers
             if (timeReference != null) SetTimeReference(operation, timeReference.ToString(), seconds);
             configure(operation);
             var epoch = _time(_state(module));
+            RuntimeBinding.RequireFinite(epoch, 0, double.MaxValue, "VESSEL TIME");
             var target = _target(_core(module));
             double? previousLongitude = null;
             if (longitude.HasValue)

@@ -31,7 +31,7 @@ namespace kOS.MechJeb2.Addon.Wrapeers
                     Lan,
                     "Change longitude of ascending node. Params: targetLan (degrees), timeRef (APOAPSIS, PERIAPSIS, X_FROM_NOW)"));
 
-            // *TIMED variant - for X_FROM_NOW with explicit seconds (thread-safe)
+            // *TIMED variant - for X_FROM_NOW with explicit seconds
             AddSuffix("ECCENTRICITYTIMED",
                 new ThreeArgsSuffix<BooleanValue, ScalarValue, StringValue, ScalarValue>(
                     EccentricityWithTime,
@@ -42,7 +42,7 @@ namespace kOS.MechJeb2.Addon.Wrapeers
         {
             return ExecuteOperation("OperationEccentricity", timeRef, op =>
             {
-                // Eccentricity is unitless (0-1 range)
+                // Eccentricity is unitless; native operations validate orbital feasibility.
                 SetEditableOnOperation(op, "NewEcc", (double)newEcc);
             });
         }
@@ -60,7 +60,7 @@ namespace kOS.MechJeb2.Addon.Wrapeers
         }
 
         // ============================================================================
-        // *TIMED variants - thread-safe X_FROM_NOW support
+        // *TIMED variants - explicit X_FROM_NOW delay
         // ============================================================================
 
         private BooleanValue EccentricityWithTime(ScalarValue newEcc, StringValue timeRef, ScalarValue xFromNowSeconds)
