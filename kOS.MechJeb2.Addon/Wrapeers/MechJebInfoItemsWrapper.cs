@@ -12,6 +12,8 @@ namespace kOS.MechJeb2.Addon.Wrapeers
     [KOSNomenclature("InfoWrapper")]
     public sealed class MechJebInfoItemsWrapper : BaseWrapper, IMechJebInfoItemsWrapper
     {
+        public MechJebInfoItemsWrapper() : this(null) { }
+        public MechJebInfoItemsWrapper(Func<object> coreProvider) : base(coreProvider) { }
         // Maneuver node / orbit misc
         public Func<object, string> NextManeuverNodeBurnTime { get; internal set; }
         public Func<object, string> TimeToManeuverNode { get; internal set; }
@@ -148,6 +150,10 @@ namespace kOS.MechJeb2.Addon.Wrapeers
         protected override void BindObject()
         {
             BindInfoItems(Module.GetType());
+            AtmosphericDrag = module => RuntimeBinding.Read<double>(RuntimeBinding.Read<object>(module, "VesselState"), "DragForce");
+            DragCoefficient = module => RuntimeBinding.Read<double>(RuntimeBinding.Read<object>(module, "VesselState"), "DragCoefficient");
+            TimeToImpact = _ => "Unavailable: this MechJeb build does not expose a time-to-impact info item.";
+            SuicideBurnCountdown = _ => "Unavailable: this MechJeb build does not expose a suicide-burn countdown.";
         }
 
         protected override void InitializeSuffixes()
@@ -658,7 +664,8 @@ namespace kOS.MechJeb2.Addon.Wrapeers
                 if (!method.HasAttributeNamed("ValueInfoItemAttribute"))
                     continue;
                 
-                var prop = wrapperType.GetProperty(method.Name, BindingFlags.Instance | BindingFlags.Public);
+                var propertyName = method.Name == "TotalDeltaVVacuum" ? nameof(TotalDeltaVVaccum) : method.Name;
+                var prop = wrapperType.GetProperty(propertyName, BindingFlags.Instance | BindingFlags.Public | BindingFlags.IgnoreCase);
                 if (prop == null)
                     continue;
 

@@ -1,5 +1,7 @@
 using System;
 using System.Linq;
+using System.Collections.Generic;
+using kOS.Safe.Exceptions;
 using System.Reflection;
 using kOS.MechJeb2.Addon.Attributes;
 using kOS.MechJeb2.Addon.Core;
@@ -13,6 +15,8 @@ namespace kOS.MechJeb2.Addon.Wrapeers
     [KOSNomenclature("VesselStateWrapper")]
     public class VesselStateWrapper : BaseWrapper, IVesselStateWrapper
     {
+        public VesselStateWrapper() : this(null) { }
+        public VesselStateWrapper(Func<object> coreProvider) : base(coreProvider) { }
         private Func<object, object> _instanceGetter;
 
         protected override void BindObject()
@@ -25,15 +29,29 @@ namespace kOS.MechJeb2.Addon.Wrapeers
                 .Where(m => m.HasAttributeNamed("ValueInfoItemAttribute"))
                 .ToArray();
 
+            var aliases = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+            {
+                { "LocalGravity", "LocalG" }, { "SpeedOrbitalHorizontal", "SpeedOrbitHorizontal" },
+                { "Heading", "VesselHeading" }, { "Pitch", "VesselPitch" }, { "Roll", "VesselRoll" },
+                { "AoD", "DisplacementAngle" }, { "DragCoefficient", "DragCoef" },
+                { "AtmosphericDensityInGrams", "AtmosphericDensityGrams" }
+            };
+
             foreach (var member in members)
             {
-                var wrapperProp = GetType().GetProperty(member.Name, flags);
+                var wrapperProp = GetType().GetProperty(aliases.TryGetValue(member.Name, out var alias) ? alias : member.Name, flags);
                 if (wrapperProp == null)
                     continue;
 
                 if (wrapperProp.PropertyType != typeof(Func<object, double>)) continue;
                 var del = member.BuildDoubleGetter();
                 wrapperProp.SetValue(this, del, null);
+            }
+            foreach (var property in GetType().GetProperties(flags).Where(entry => entry.PropertyType == typeof(Func<object, double>)))
+            {
+                if (property.GetValue(this, null) != null) continue;
+                var missing = property.Name;
+                property.SetValue(this, (Func<object, double>)(_ => throw new KOSException("Unsupported MechJeb telemetry: " + missing)), null);
             }
         }
 

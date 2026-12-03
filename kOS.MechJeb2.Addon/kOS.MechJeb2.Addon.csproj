@@ -60,6 +60,9 @@
         <Compile Include="Utils\FluentReflectUtils.cs"/>
         <Compile Include="Utils\MechJebExtensions.cs"/>
         <Compile Include="Utils\ReflectionUtils.cs"/>
+        <Compile Include="Utils\RuntimeBinding.cs"/>
+        <Compile Include="Utils\AscentAutopilotControl.cs"/>
+        <Compile Include="Wrapeers\MechJebPsgWrapper.cs"/>
         <Compile Include="Utils\VesselUtils.cs"/>
         <Compile Include="Wrapeers\BaseWrapper.cs"/>
         <Compile Include="Wrapeers\MechJebAscentWrapper.cs"/>

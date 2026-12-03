@@ -38,6 +38,8 @@ namespace kOS.MechJeb2.Addon
             AddSuffix(new[] { "ASCENT", "ASCENTGUIDANCE" }, new NoArgsSuffix<MechJebAscentWrapper>(() =>
                 MechJebController.Instance.AscentWrapper
             ));
+            AddSuffix(new[] { "PSG", "PVG", "PSGASCENT" }, new NoArgsSuffix<MechJebPsgWrapper>(() =>
+                MechJebController.Instance.Psg));
             AddSuffix(new[] { "INFO" }, new NoArgsSuffix<MechJebInfoItemsWrapper>(() =>
                 MechJebController.Instance.InfoItems
             ));

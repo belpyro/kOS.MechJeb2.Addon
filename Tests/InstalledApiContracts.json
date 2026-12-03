@@ -1,0 +1,686 @@
+[
+  {
+    "owner": "MuMech.MechJebCore",
+    "name": "AscentSettings",
+    "valueType": "object",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.MechJebCore",
+    "name": "Staging",
+    "valueType": "object",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.MechJebCore",
+    "name": "Thrust",
+    "valueType": "object",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.MechJebCore",
+    "name": "Node",
+    "valueType": "object",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.MechJebCore",
+    "name": "Ascent",
+    "valueType": "object",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAscentClassicAutopilot",
+    "name": "AutoPath",
+    "valueType": "bool",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAscentClassicAutopilot",
+    "name": "AutoPath",
+    "valueType": "bool",
+    "access": "setter"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAscentSettings",
+    "name": "AscentTypeInteger",
+    "valueType": "int",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAscentSettings",
+    "name": "Autostage",
+    "valueType": "bool",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAscentSettings",
+    "name": "Autostage",
+    "valueType": "bool",
+    "access": "setter"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAscentSettings",
+    "name": "AutoDeployAntennas",
+    "valueType": "bool",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAscentSettings",
+    "name": "AutoDeployAntennas",
+    "valueType": "bool",
+    "access": "setter"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAscentSettings",
+    "name": "AutodeploySolarPanels",
+    "valueType": "bool",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAscentSettings",
+    "name": "AutodeploySolarPanels",
+    "valueType": "bool",
+    "access": "setter"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAscentClassicAutopilot",
+    "name": "SkipCircularization",
+    "valueType": "bool",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAscentClassicAutopilot",
+    "name": "SkipCircularization",
+    "valueType": "bool",
+    "access": "setter"
+  },
+  {
+    "owner": "MuMech.StagingRuleSet",
+    "name": "HotStaging",
+    "valueType": "bool",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.StagingRuleSet",
+    "name": "HotStaging",
+    "valueType": "bool",
+    "access": "setter"
+  },
+  {
+    "owner": "MuMech.StagingRuleSet",
+    "name": "DropSolids",
+    "valueType": "bool",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.StagingRuleSet",
+    "name": "DropSolids",
+    "valueType": "bool",
+    "access": "setter"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAscentClassicAutopilot",
+    "name": "CorrectiveSteering",
+    "valueType": "bool",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAscentClassicAutopilot",
+    "name": "CorrectiveSteering",
+    "valueType": "bool",
+    "access": "setter"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAscentSettings",
+    "name": "ForceRoll",
+    "valueType": "bool",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAscentSettings",
+    "name": "ForceRoll",
+    "valueType": "bool",
+    "access": "setter"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAscentClassicAutopilot",
+    "name": "LimitAoA",
+    "valueType": "bool",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAscentClassicAutopilot",
+    "name": "LimitAoA",
+    "valueType": "bool",
+    "access": "setter"
+  },
+  {
+    "owner": "MuMech.ThrustLimitSet",
+    "name": "LimitDynamicPressure",
+    "valueType": "bool",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.ThrustLimitSet",
+    "name": "LimitDynamicPressure",
+    "valueType": "bool",
+    "access": "setter"
+  },
+  {
+    "owner": "MuMech.ThrustLimitSet",
+    "name": "LimitToPreventOverheats",
+    "valueType": "bool",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.ThrustLimitSet",
+    "name": "LimitToPreventOverheats",
+    "valueType": "bool",
+    "access": "setter"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAscentSettings",
+    "name": "Autowarp",
+    "valueType": "bool",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAscentSettings",
+    "name": "Autowarp",
+    "valueType": "bool",
+    "access": "setter"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAscentSettings",
+    "name": "DesiredOrbitAltitude",
+    "valueType": "double",
+    "access": "editable"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAscentClassicAutopilot",
+    "name": "TurnStartAltitude",
+    "valueType": "double",
+    "access": "editable"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAscentClassicAutopilot",
+    "name": "TurnStartVelocity",
+    "valueType": "double",
+    "access": "editable"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAscentClassicAutopilot",
+    "name": "TurnEndAltitude",
+    "valueType": "double",
+    "access": "editable"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAscentClassicAutopilot",
+    "name": "TurnEndAngle",
+    "valueType": "double",
+    "access": "editable"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAscentClassicAutopilot",
+    "name": "TurnShapeExponent",
+    "valueType": "double",
+    "access": "editable"
+  },
+  {
+    "owner": "MuMech.StagingRuleSet",
+    "name": "AutostageLimit",
+    "valueType": "int",
+    "access": "editable"
+  },
+  {
+    "owner": "MuMech.StagingRuleSet",
+    "name": "AutostagePreDelay",
+    "valueType": "double",
+    "access": "editable"
+  },
+  {
+    "owner": "MuMech.StagingRuleSet",
+    "name": "AutostagePostDelay",
+    "valueType": "double",
+    "access": "editable"
+  },
+  {
+    "owner": "MuMech.StagingRuleSet",
+    "name": "FairingMaxAerothermalFlux",
+    "valueType": "double",
+    "access": "editable"
+  },
+  {
+    "owner": "MuMech.StagingRuleSet",
+    "name": "FairingMaxDynamicPressure",
+    "valueType": "double",
+    "access": "editable"
+  },
+  {
+    "owner": "MuMech.StagingRuleSet",
+    "name": "FairingMinAltitude",
+    "valueType": "double",
+    "access": "editable"
+  },
+  {
+    "owner": "MuMech.StagingRuleSet",
+    "name": "HotStagingLeadTime",
+    "valueType": "double",
+    "access": "editable"
+  },
+  {
+    "owner": "MuMech.StagingRuleSet",
+    "name": "DropSolidsTwrPct",
+    "valueType": "double",
+    "access": "editable"
+  },
+  {
+    "owner": "MuMech.StagingRuleSet",
+    "name": "ClampAutoStageThrustPct",
+    "valueType": "double",
+    "access": "editable"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAscentSettings",
+    "name": "DesiredInclination",
+    "valueType": "double",
+    "access": "editable"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAscentClassicAutopilot",
+    "name": "CorrectiveSteeringGain",
+    "valueType": "double",
+    "access": "editable"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAscentSettings",
+    "name": "VerticalRoll",
+    "valueType": "double",
+    "access": "editable"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAscentSettings",
+    "name": "TurnRoll",
+    "valueType": "double",
+    "access": "editable"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAscentSettings",
+    "name": "RollAltitude",
+    "valueType": "double",
+    "access": "editable"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAscentClassicAutopilot",
+    "name": "MaxAoA",
+    "valueType": "double",
+    "access": "editable"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAscentClassicAutopilot",
+    "name": "AOALimitFadeoutPressure",
+    "valueType": "double",
+    "access": "editable"
+  },
+  {
+    "owner": "MuMech.ThrustLimitSet",
+    "name": "MaxDynamicPressure",
+    "valueType": "double",
+    "access": "editable"
+  },
+  {
+    "owner": "MuMech.MechJebCore",
+    "name": "Node",
+    "valueType": "object",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.MechJebModuleNodeExecutor",
+    "name": "Enabled",
+    "valueType": "bool",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.MechJebModuleNodeExecutor",
+    "name": "State",
+    "valueType": "object",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.MechJebModuleNodeExecutor",
+    "name": "Autowarp",
+    "valueType": "bool",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.MechJebModuleNodeExecutor",
+    "name": "Autowarp",
+    "valueType": "bool",
+    "access": "setter"
+  },
+  {
+    "owner": "MuMech.MechJebModulePSGSimulation",
+    "name": "PeriapsisAltitude",
+    "valueType": "double",
+    "access": "editable"
+  },
+  {
+    "owner": "MuMech.MechJebModulePSGSimulation",
+    "name": "ApoapsisAltitude",
+    "valueType": "double",
+    "access": "editable"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAscentSettings",
+    "name": "DesiredInclination",
+    "valueType": "double",
+    "access": "editable"
+  },
+  {
+    "owner": "MuMech.MechJebModulePSGSimulation",
+    "name": "LAN",
+    "valueType": "double",
+    "access": "editable"
+  },
+  {
+    "owner": "MuMech.MechJebModulePSGSimulation",
+    "name": "ArgP",
+    "valueType": "double",
+    "access": "editable"
+  },
+  {
+    "owner": "MuMech.MechJebModulePSGSimulation",
+    "name": "BurnoutAltitude",
+    "valueType": "double",
+    "access": "editable"
+  },
+  {
+    "owner": "MuMech.MechJebModulePSGSimulation",
+    "name": "FPA",
+    "valueType": "double",
+    "access": "editable"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAscentSettings",
+    "name": "PitchStartHeight",
+    "valueType": "double",
+    "access": "editable"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAscentSettings",
+    "name": "PitchRate",
+    "valueType": "double",
+    "access": "editable"
+  },
+  {
+    "owner": "MuMech.MechJebModulePSGSimulation",
+    "name": "MinCoast",
+    "valueType": "double",
+    "access": "editable"
+  },
+  {
+    "owner": "MuMech.MechJebModulePSGSimulation",
+    "name": "MaxCoast",
+    "valueType": "double",
+    "access": "editable"
+  },
+  {
+    "owner": "MuMech.MechJebModulePSGSimulation",
+    "name": "MinDeltaV",
+    "valueType": "double",
+    "access": "editable"
+  },
+  {
+    "owner": "MuMech.MechJebModulePSGSimulation",
+    "name": "OptimizerPauseTime",
+    "valueType": "double",
+    "access": "editable"
+  },
+  {
+    "owner": "MuMech.MechJebModulePSGSimulation",
+    "name": "PreStageTime",
+    "valueType": "double",
+    "access": "editable"
+  },
+  {
+    "owner": "MuMech.MechJebModulePSGAutopilot",
+    "name": "UllageLeadTime",
+    "valueType": "double",
+    "access": "editable"
+  },
+  {
+    "owner": "MuMech.MechJebModulePSGSimulation",
+    "name": "LimitQa",
+    "valueType": "double",
+    "access": "editable"
+  },
+  {
+    "owner": "MuMech.MechJebModulePSGSimulation",
+    "name": "Cd",
+    "valueType": "double",
+    "access": "editable"
+  },
+  {
+    "owner": "MuMech.MechJebModulePSGSimulation",
+    "name": "Aref",
+    "valueType": "double",
+    "access": "editable"
+  },
+  {
+    "owner": "MuMech.MechJebModulePSGSimulation",
+    "name": "BurnoutAltitudeFlag",
+    "valueType": "bool",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.MechJebModulePSGSimulation",
+    "name": "BurnoutAltitudeFlag",
+    "valueType": "bool",
+    "access": "setter"
+  },
+  {
+    "owner": "MuMech.MechJebModulePSGSimulation",
+    "name": "ArgPFlag",
+    "valueType": "bool",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.MechJebModulePSGSimulation",
+    "name": "ArgPFlag",
+    "valueType": "bool",
+    "access": "setter"
+  },
+  {
+    "owner": "MuMech.MechJebModulePSGSimulation",
+    "name": "AutoAero",
+    "valueType": "bool",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.MechJebModulePSGSimulation",
+    "name": "AutoAero",
+    "valueType": "bool",
+    "access": "setter"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAscentSettings",
+    "name": "Autostage",
+    "valueType": "bool",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAscentSettings",
+    "name": "Autostage",
+    "valueType": "bool",
+    "access": "setter"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAscentSettings",
+    "name": "Autowarp",
+    "valueType": "bool",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAscentSettings",
+    "name": "Autowarp",
+    "valueType": "bool",
+    "access": "setter"
+  },
+  {
+    "owner": "MuMech.MechJebModulePSGAutopilot",
+    "name": "ShouldDrawTrajectory",
+    "valueType": "bool",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.MechJebModulePSGAutopilot",
+    "name": "ShouldDrawTrajectory",
+    "valueType": "bool",
+    "access": "setter"
+  },
+  {
+    "owner": "MuMech.MechJebModulePSGAutopilot",
+    "name": "Enabled",
+    "valueType": "bool",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.MechJebModulePSGAutopilot",
+    "name": "HasSolution",
+    "valueType": "bool",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.MechJebModulePSGAutopilot",
+    "name": "IsCoasting",
+    "valueType": "bool",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.MechJebModulePSGAutopilot",
+    "name": "IsTerminal",
+    "valueType": "bool",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.MechJebModulePSGAutopilot",
+    "name": "IsFinished",
+    "valueType": "bool",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.MechJebModulePSGAutopilot",
+    "name": "Tgo",
+    "valueType": "double",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.MechJebModulePSGAutopilot",
+    "name": "Vgo",
+    "valueType": "double",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.MechJebModulePSGAutopilot",
+    "name": "CurrentPhaseTgo",
+    "valueType": "double",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.MechJebModulePSGAutopilot",
+    "name": "Pitch",
+    "valueType": "double",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.MechJebModulePSGAutopilot",
+    "name": "Heading",
+    "valueType": "double",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.MechJebModulePSGAutopilot",
+    "name": "GuidanceStatus",
+    "valueType": "string",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.MechJebModulePSGAutopilot",
+    "name": "State",
+    "valueType": "object",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.MechJebModulePSGSimulation",
+    "name": "PlanLocked",
+    "valueType": "bool",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.MechJebModulePSGSimulation",
+    "name": "State",
+    "valueType": "object",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.MechJebModulePSGSimulation",
+    "name": "LastFailureMessage",
+    "valueType": "string",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAscentSettings",
+    "name": "AscentType",
+    "valueType": "object",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAscentSettings",
+    "name": "LaunchingToLan",
+    "valueType": "bool",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAscentSettings",
+    "name": "LaunchingToPlane",
+    "valueType": "bool",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.MechJebModuleAscentSettings",
+    "name": "LaunchingToMatchLan",
+    "valueType": "bool",
+    "access": "getter"
+  },
+  {
+    "owner": "MuMech.MechJebModulePSGSimulation",
+    "name": "FlushSolution",
+    "access": "method",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.MechJebModulePSGSimulation",
+    "name": "ResetPlan",
+    "access": "method",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.MechJebModulePSGSimulation",
+    "name": "UpdateLogicalPlan",
+    "access": "method",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.MechJebModuleStageStats",
+    "name": "RequestUpdate",
+    "access": "method",
+    "valueType": "object"
+  },
+  {
+    "owner": "MuMech.MechJebCore",
+    "name": "StageStats",
+    "access": "getter",
+    "valueType": "object"
+  }
+]

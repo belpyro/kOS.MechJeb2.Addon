@@ -12,10 +12,15 @@ namespace kOS.MechJeb2.Addon.Wrapeers
     [KOSNomenclature("BaseWrapper")]
     public abstract class BaseWrapper : Structure, IBaseWrapper, ILogContextProvider
     {
-        protected PartModule MasterMechJeb => FlightGlobals.fetch.activeVessel.GetMasterMJ();
+        internal static PartModule CurrentCore => FlightGlobals.ActiveVessel?.GetMasterMJ();
+        private readonly Func<object> _coreProvider;
+        protected BaseWrapper(Func<object> coreProvider = null) { _coreProvider = coreProvider; }
+        protected object MasterMechJeb => (_coreProvider == null ? CurrentCore : _coreProvider())
+            ?? throw new KOSException("A running MechJeb core on the active vessel is required.");
 
         public void Initialize()
         {
+            if (Initialized) return;
             BindObject();
             RegisterInitializer(InitializeSuffixes);
             Initialized = true;
@@ -97,10 +102,10 @@ namespace kOS.MechJeb2.Addon.Wrapeers
             }
 
             public Func<object, T> GetField<T>()
-                => Reflect.On(_target).Field(_name).AsGetter<T>();
+                => RuntimeBinding.Getter<T>(_target, _name);
 
             public Action<object, T> SetField<T>()
-                => Reflect.On(_target).Field(_name).AsSetter<T>();
+                => RuntimeBinding.Setter<T>(_target, _name);
 
             public Func<object, T> GetProp<T>()
                 => Reflect.On(_target).Property(_name).AsGetter<T>();

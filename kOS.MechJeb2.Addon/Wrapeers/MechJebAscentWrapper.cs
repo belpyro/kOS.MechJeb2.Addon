@@ -12,70 +12,49 @@ namespace kOS.MechJeb2.Addon.Wrapeers
     [KOSNomenclature("AscentWrapper")]
     public class MechJebAscentWrapper : BaseWrapper, IMechJebAscentWrapper
     {
+        internal AscentAutopilotControl Control { get; }
+        public MechJebAscentWrapper() : this(null) { }
+        public MechJebAscentWrapper(Func<object> coreProvider) : base(coreProvider)
+        {
+            Control = new AscentAutopilotControl(() => MasterMechJeb);
+        }
+        private object ClassicAutopilot => MasterMechJeb.GetComputedModule("MechJebModuleAscentClassicAutopilot");
         private Func<object, object> _ascentSettingsGetter;
-        private Func<object, object> _stagingControllerGetter;
-        private Func<object, object> _thrustControllerGetter;
-        private Func<object, object> _nodeExecutorGetter;
-        private Func<object, object> _autopilotGetter;
         
         private object AscentSettings => _ascentSettingsGetter(MasterMechJeb);
-        private object StagingController => _stagingControllerGetter(MasterMechJeb);
-        private object ThrustController => _thrustControllerGetter(MasterMechJeb);
-        private object NodeExecutor => _nodeExecutorGetter(MasterMechJeb);
-        private object Autopilot => _autopilotGetter(MasterMechJeb);
-
-        // Users pool for proper autopilot engagement (like MechJeb GUI does)
-        private Func<object, object> _usersGetter;
-        private Action<object, object> _usersAdd;
-        private Action<object, object> _usersRemove;
-        private readonly object _userIdentity = new object(); // Sentinel object to identify this wrapper as a user
+        private object StagingController => RuntimeBinding.Read<object>(AscentSettings, "StagingRules");
+        private object ThrustController => RuntimeBinding.Read<object>(AscentSettings, "ThrustLimits");
 
         protected override void BindObject()
         {
             var masterMechJeb = MasterMechJeb;
             _ascentSettingsGetter = Member(masterMechJeb, "AscentSettings").GetField<object>();
-            _stagingControllerGetter = Member(masterMechJeb, "Staging").GetField<object>();
-            _thrustControllerGetter = Member(masterMechJeb, "Thrust").GetField<object>();
-            _nodeExecutorGetter = Member(masterMechJeb, "Node").GetField<object>();
-            _autopilotGetter = Member(masterMechJeb, "Ascent").GetProp<object>();
 
             var ascentSettings = AscentSettings;
+            var classicAutopilot = ClassicAutopilot;
             var stagingController = StagingController;
             var thrustController = ThrustController;
-            var nodeExecutor = NodeExecutor;
-            var autopilot = Autopilot;
-
-            GetEnabled = Member(autopilot, nameof(Enabled)).GetProp<bool>();
-            SetEnabled = Member(autopilot, nameof(Enabled)).SetProp<bool>();
-
-            // Bind to Users pool for proper autopilot engagement
-            // MechJeb GUI uses _autopilot.Users.Add(this) to engage, not Enabled = true directly
-            // Note: Users is a field, not a property (public readonly UserPool Users)
-            _usersGetter = Member(autopilot, "Users").GetField<object>();
-            var users = _usersGetter(autopilot);
-            _usersAdd = Reflect.OnType(users.GetType()).Method("Add").WithArgs(typeof(object)).AsAction();
-            _usersRemove = Reflect.OnType(users.GetType()).Method("Remove").WithArgs(typeof(object)).AsAction();
 
             (GetDesiredAltitudeDouble, SetDesiredAltitude) =
                 BindEditable<double>(ascentSettings, "DesiredOrbitAltitude");
 
-            GetAutoPath = Member(ascentSettings, "AutoPath").GetField<bool>();
-            SetAutoPath = Member(ascentSettings, "AutoPath").SetField<bool>();
+            GetAutoPath = Member(classicAutopilot, "AutoPath").GetField<bool>();
+            SetAutoPath = Member(classicAutopilot, "AutoPath").SetField<bool>();
 
             GetAscentTypeInteger = Member(ascentSettings, "AscentTypeInteger").GetField<int>();
 
             (GetTurnStartAltitudeDouble, SetTurnStartAltitude) =
-                BindEditable<double>(ascentSettings, "TurnStartAltitude");
+                BindEditable<double>(classicAutopilot, "TurnStartAltitude");
 
             GetAutostage = Member(ascentSettings, "Autostage").GetProp<bool>();
             SetAutostage = Member(ascentSettings, "Autostage").SetProp<bool>();
 
             (GetTurnStartVelocityDouble, SetTurnStartVelocity) =
-                BindEditable<double>(ascentSettings, "TurnStartVelocity");
-            (GetTurnEndAltitudeDouble, SetTurnEndAltitude) = BindEditable<double>(ascentSettings, "TurnEndAltitude");
-            (GetTurnEndAngleDouble, SetTurnEndAngle) = BindEditable<double>(ascentSettings, "TurnEndAngle");
+                BindEditable<double>(classicAutopilot, "TurnStartVelocity");
+            (GetTurnEndAltitudeDouble, SetTurnEndAltitude) = BindEditable<double>(classicAutopilot, "TurnEndAltitude");
+            (GetTurnEndAngleDouble, SetTurnEndAngle) = BindEditable<double>(classicAutopilot, "TurnEndAngle");
             (GetTurnShapeExponentDouble, SetTurnShapeExponent) =
-                BindEditable<double>(ascentSettings, "TurnShapeExponent");
+                BindEditable<double>(classicAutopilot, "TurnShapeExponent");
 
             GetAutoDeployAntennas = Member(ascentSettings, "AutoDeployAntennas").GetField<bool>();
             SetAutoDeployAntennas = Member(ascentSettings, "AutoDeployAntennas").SetField<bool>();
@@ -83,8 +62,8 @@ namespace kOS.MechJeb2.Addon.Wrapeers
             GetAutodeploySolarPanels = Member(ascentSettings, "AutodeploySolarPanels").GetField<bool>();
             SetAutodeploySolarPanels = Member(ascentSettings, "AutodeploySolarPanels").SetField<bool>();
 
-            GetSkipCircularization = Member(ascentSettings, "SkipCircularization").GetField<bool>();
-            SetSkipCircularization = Member(ascentSettings, "SkipCircularization").SetField<bool>();
+            GetSkipCircularization = Member(classicAutopilot, "SkipCircularization").GetField<bool>();
+            SetSkipCircularization = Member(classicAutopilot, "SkipCircularization").SetField<bool>();
 
             (GetAutostageLimit, SetAutostageLimit) = BindEditable<int>(stagingController, "AutostageLimit");
             (GetAutostagePreDelay, SetAutostagePreDelay) =
@@ -107,8 +86,8 @@ namespace kOS.MechJeb2.Addon.Wrapeers
             GetDropSolids = Member(stagingController, "DropSolids").GetField<bool>();
             SetDropSolids = Member(stagingController, "DropSolids").SetField<bool>();
 
-            (GetDropSolidsLeadTime, SetDropSolidsLeadTime) =
-                BindEditable<double>(stagingController, "DropSolidsLeadTime");
+            (GetDropSolidsTwrPct, SetDropSolidsTwrPct) =
+                BindEditable<double>(stagingController, "DropSolidsTwrPct");
             (GetClampAutoStageThrustPct, SetClampAutoStageThrustPct) =
                 BindEditable<double>(stagingController, "ClampAutoStageThrustPct");
 
@@ -116,11 +95,11 @@ namespace kOS.MechJeb2.Addon.Wrapeers
             (GetDesiredInclinationDouble, SetDesiredInclination) =
                 BindEditable<double>(ascentSettings, "DesiredInclination");
             // --- NEW: Corrective steering
-            GetCorrectiveSteering = Member(ascentSettings, "CorrectiveSteering").GetField<bool>();
-            SetCorrectiveSteering = Member(ascentSettings, "CorrectiveSteering").SetField<bool>();
+            GetCorrectiveSteering = Member(classicAutopilot, "CorrectiveSteering").GetField<bool>();
+            SetCorrectiveSteering = Member(classicAutopilot, "CorrectiveSteering").SetField<bool>();
 
             (GetCorrectiveSteeringGainDouble, SetCorrectiveSteeringGain) =
-                BindEditable<double>(ascentSettings, "CorrectiveSteeringGain");
+                BindEditable<double>(classicAutopilot, "CorrectiveSteeringGain");
 
             // --- NEW: Roll settings
             (GetVerticalRollDouble, SetVerticalRoll) =
@@ -135,14 +114,14 @@ namespace kOS.MechJeb2.Addon.Wrapeers
             GetForceRoll = Member(ascentSettings, "ForceRoll").GetField<bool>();
             SetForceRoll = Member(ascentSettings, "ForceRoll").SetField<bool>();
             // --- NEW: AoA & Q limits
-            GetLimitAoA = Member(ascentSettings, "LimitAoA").GetField<bool>();
-            SetLimitAoA = Member(ascentSettings, "LimitAoA").SetField<bool>();
+            GetLimitAoA = Member(classicAutopilot, "LimitAoA").GetField<bool>();
+            SetLimitAoA = Member(classicAutopilot, "LimitAoA").SetField<bool>();
 
             (GetMaxAoADouble, SetMaxAoA) =
-                BindEditable<double>(ascentSettings, "MaxAoA");
+                BindEditable<double>(classicAutopilot, "MaxAoA");
 
             (GetAoALimitFadeoutPressureDouble, SetAoALimitFadeoutPressure) =
-                BindEditable<double>(ascentSettings, "AOALimitFadeoutPressure");
+                BindEditable<double>(classicAutopilot, "AOALimitFadeoutPressure");
 
             (GetLimitQaDouble, SetLimitQa) =
                 BindEditable<double>(thrustController, "MaxDynamicPressure");
@@ -153,8 +132,8 @@ namespace kOS.MechJeb2.Addon.Wrapeers
             GetLimitToPreventOverheats = Member(thrustController, "LimitToPreventOverheats").GetField<bool>();
             SetLimitToPreventOverheats = Member(thrustController, "LimitToPreventOverheats").SetField<bool>();
 
-            GetAutoWarp = Member(nodeExecutor, "AutoWarp").GetField<bool>();
-            SetAutoWarp = Member(nodeExecutor, "AutoWarp").SetField<bool>();
+            GetAutoWarp = Member(ascentSettings, "Autowarp").GetField<bool>();
+            SetAutoWarp = Member(ascentSettings, "Autowarp").SetField<bool>();
         }
 
         protected override void InitializeSuffixes()
@@ -166,35 +145,35 @@ namespace kOS.MechJeb2.Addon.Wrapeers
                     value => SetDesiredAltitude(AscentSettings, value),
                     "Desired Altitude"));
             AddSuffix(new[] { "TURNSTARTALTITUDE", "STARTALT" },
-                new SetSuffix<ScalarDoubleValue>(() => GetTurnStartAltitudeDouble(AscentSettings),
-                    value => SetTurnStartAltitude(AscentSettings, value),
+                new SetSuffix<ScalarDoubleValue>(() => GetTurnStartAltitudeDouble(ClassicAutopilot),
+                    value => SetTurnStartAltitude(ClassicAutopilot, value),
                     "Turn Start Altitude"));
             AddSuffix(new[] { "TURNSTARTVELOCITY", "STARTV" },
-                new SetSuffix<ScalarDoubleValue>(() => GetTurnStartVelocityDouble(AscentSettings),
-                    value => SetTurnStartVelocity(AscentSettings, value),
+                new SetSuffix<ScalarDoubleValue>(() => GetTurnStartVelocityDouble(ClassicAutopilot),
+                    value => SetTurnStartVelocity(ClassicAutopilot, value),
                     "Turn Start Velocity"));
             AddSuffix(new[] { "TURNENDALTITUDE", "ENDALT" },
-                new SetSuffix<ScalarDoubleValue>(() => GetTurnEndAltitudeDouble(AscentSettings),
-                    value => SetTurnEndAltitude(AscentSettings, value),
+                new SetSuffix<ScalarDoubleValue>(() => GetTurnEndAltitudeDouble(ClassicAutopilot),
+                    value => SetTurnEndAltitude(ClassicAutopilot, value),
                     "Turn End Altitude"));
             AddSuffix(new[] { "TURNENDANGLE", "ENDANG" },
-                new SetSuffix<ScalarDoubleValue>(() => GetTurnEndAngleDouble(AscentSettings),
-                    value => SetTurnEndAngle(AscentSettings, value),
+                new SetSuffix<ScalarDoubleValue>(() => GetTurnEndAngleDouble(ClassicAutopilot),
+                    value => SetTurnEndAngle(ClassicAutopilot, value),
                     "Turn End Angle"));
             AddSuffix(new[] { "TURNSHAPEEXPONENT", "TSHAPEEXP" },
                 new ClampSetSuffix<ScalarDoubleValue>(
-                    () => GetTurnShapeExponentDouble(AscentSettings),
-                    value => SetTurnShapeExponent(AscentSettings, value), min: 0, max: 1,
+                    () => GetTurnShapeExponentDouble(ClassicAutopilot),
+                    value => SetTurnShapeExponent(ClassicAutopilot, value), min: 0, max: 1,
                     stepIncrement: 0f,
                     "Turn Shape Exponent"));
             AddSuffix(new[] { "AUTOPATH" },
-                new SetSuffix<BooleanValue>(() => GetAutoPath(AscentSettings),
-                    value => SetAutoPath(AscentSettings, value), "Automatic Altitude Turn"));
+                new SetSuffix<BooleanValue>(() => GetAutoPath(ClassicAutopilot),
+                    value => SetAutoPath(ClassicAutopilot, value), "Automatic Altitude Turn"));
             AddSuffix(new[] { "AUTOSTAGE" },
                 new SetSuffix<BooleanValue>(() => GetAutostage(AscentSettings),
                     value => SetAutostage(AscentSettings, value), "Auto Stage Status"));
             AddSuffix(new[] { "ASCENTTYPE", "ASCTYPE" },
-                new NoArgsSuffix<StringValue>(() => AscentType == 0 ? "CLASSIC" : "NOT SUPPORTED"));
+                new SetSuffix<StringValue>(() => Control.Mode, value => Control.SetMode(value.ToString())));
             AddSuffix(new[] { "AUTODEPLOYANTENNAS", "AUTODANT" },
                 new SetSuffix<BooleanValue>(() => GetAutoDeployAntennas(AscentSettings),
                     value => SetAutoDeployAntennas(AscentSettings, value),
@@ -204,8 +183,8 @@ namespace kOS.MechJeb2.Addon.Wrapeers
                     value => SetAutodeploySolarPanels(AscentSettings, value),
                     "Automatically deploy solar panels after launch"));
             AddSuffix(new[] { "SKIPCIRCULARIZATION", "SKIPCIRC" },
-                new SetSuffix<BooleanValue>(() => GetSkipCircularization(AscentSettings),
-                    value => SetSkipCircularization(AscentSettings, value),
+                new SetSuffix<BooleanValue>(() => GetSkipCircularization(ClassicAutopilot),
+                    value => SetSkipCircularization(ClassicAutopilot, value),
                     "Skip circularization burn at apoapsis"));
 
             // --- Autostage settings (staging controller) ---
@@ -266,9 +245,17 @@ namespace kOS.MechJeb2.Addon.Wrapeers
                     "Enable dropping of solid boosters"));
             AddSuffix(new[] { "DROPSOLIDSLEADTIME", "SLDSLEAD" },
                 new SetSuffix<ScalarDoubleValue>(
-                    () => GetDropSolidsLeadTime(StagingController),
-                    value => SetDropSolidsLeadTime(StagingController, value),
-                    "Lead time before dropping solids (seconds)"));
+                    () => throw new KOSException("DROPSOLIDSLEADTIME is unavailable in this MechJeb version. Use DROPSOLIDSTWRPCT, a dimensionless fraction."),
+                    value => throw new KOSException("DROPSOLIDSLEADTIME cannot be converted to a TWR fraction. Use DROPSOLIDSTWRPCT.")));
+            AddSuffix(new[] { "DROPSOLIDSTWRPCT", "SLDSTWR" },
+                new SetSuffix<ScalarDoubleValue>(
+                    () => GetDropSolidsTwrPct(StagingController),
+                    value =>
+                    {
+                        RuntimeBinding.RequireFinite(value, 0, 1, "DROPSOLIDSTWRPCT");
+                        SetDropSolidsTwrPct(StagingController, value);
+                    },
+                    "Booster TWR threshold fraction for dropping solids"));
 
             // Clamp AutoStage thrust percent
             AddSuffix(new[] { "CLAMPAUTOSTAGETHRUSTPCT", "CLAMPTHRUST" },
@@ -287,14 +274,14 @@ namespace kOS.MechJeb2.Addon.Wrapeers
             // --- Corrective steering ---
             AddSuffix(new[] { "CORRECTIVESTEERING", "CSTEER" },
                 new SetSuffix<BooleanValue>(
-                    () => GetCorrectiveSteering(AscentSettings),
-                    value => SetCorrectiveSteering(AscentSettings, value),
+                    () => GetCorrectiveSteering(ClassicAutopilot),
+                    value => SetCorrectiveSteering(ClassicAutopilot, value),
                     "Enable classic corrective steering"));
 
             AddSuffix(new[] { "CORRECTIVESTEERINGGAIN", "CSTEERGAIN" },
                 new SetSuffix<ScalarDoubleValue>(
-                    () => GetCorrectiveSteeringGainDouble(AscentSettings),
-                    value => SetCorrectiveSteeringGain(AscentSettings, value),
+                    () => GetCorrectiveSteeringGainDouble(ClassicAutopilot),
+                    value => SetCorrectiveSteeringGain(ClassicAutopilot, value),
                     "Corrective steering gain"));
 
             // --- Roll profile ---
@@ -325,20 +312,20 @@ namespace kOS.MechJeb2.Addon.Wrapeers
             // --- AoA & Q limits ---
             AddSuffix(new[] { "LIMITAOA", "LIMAOA" },
                 new SetSuffix<BooleanValue>(
-                    () => GetLimitAoA(AscentSettings),
-                    value => SetLimitAoA(AscentSettings, value),
+                    () => GetLimitAoA(ClassicAutopilot),
+                    value => SetLimitAoA(ClassicAutopilot, value),
                     "Enable angle-of-attack limit"));
 
             AddSuffix(new[] { "MAXAOA", "MAXAOA" },
                 new SetSuffix<ScalarDoubleValue>(
-                    () => GetMaxAoADouble(AscentSettings),
-                    value => SetMaxAoA(AscentSettings, value),
+                    () => GetMaxAoADouble(ClassicAutopilot),
+                    value => SetMaxAoA(ClassicAutopilot, value),
                     "Maximum angle of attack (degrees)"));
 
             AddSuffix(new[] { "AOALIMITFADEOUTPRESSURE", "AOAFADEQ" },
                 new SetSuffix<ScalarDoubleValue>(
-                    () => GetAoALimitFadeoutPressureDouble(AscentSettings),
-                    value => SetAoALimitFadeoutPressure(AscentSettings, value),
+                    () => GetAoALimitFadeoutPressureDouble(ClassicAutopilot),
+                    value => SetAoALimitFadeoutPressure(ClassicAutopilot, value),
                     "Pressure at which AoA limit fades out"));
 
             AddSuffix(new[] { "LIMITQA", "LIMQA" },
@@ -363,8 +350,8 @@ namespace kOS.MechJeb2.Addon.Wrapeers
             // --- Node executor auto-warp ---
             AddSuffix(new[] { "AUTOWARP", "AWARP" },
                 new SetSuffix<BooleanValue>(
-                    () => GetAutoWarp(NodeExecutor),
-                    value => SetAutoWarp(NodeExecutor, value),
+                    () => GetAutoWarp(AscentSettings),
+                    value => SetAutoWarp(AscentSettings, value),
                     "Enable automatic time warp for maneuver execution"));
         }
 
@@ -372,31 +359,12 @@ namespace kOS.MechJeb2.Addon.Wrapeers
 
         public BooleanValue Enabled
         {
-            get =>
-                Initialized
-                    ? new BooleanValue(GetEnabled(_autopilotGetter(MasterMechJeb)))
-                    : throw new KOSException("Cannot get Enabled property of not initialized MechJebAscentWrapper");
-            set
-            {
-                if (!Initialized) return;
-
-                var autopilot = _autopilotGetter(MasterMechJeb);
-                var users = _usersGetter(autopilot);
-
-                // Use Users.Add/Remove like MechJeb GUI does, instead of setting Enabled directly
-                // This properly engages/disengages the autopilot
-                if (value)
-                    _usersAdd(users, _userIdentity);
-                else
-                    _usersRemove(users, _userIdentity);
-            }
+            get => Control.Enabled;
+            set => Control.SetEnabled(value);
         }
-
 
         public int AscentType => GetAscentTypeInteger(AscentSettings);
 
-        private Func<object, bool> GetEnabled { get; set; }
-        private Action<object, bool> SetEnabled { get; set; }
 
         private Func<object, double> GetDesiredAltitudeDouble { get; set; }
 
@@ -484,8 +452,8 @@ namespace kOS.MechJeb2.Addon.Wrapeers
         public Func<object, bool> GetDropSolids { get; set; }
         public Action<object, bool> SetDropSolids { get; set; }
 
-        public Func<object, double> GetDropSolidsLeadTime { get; set; }
-        public Action<object, double> SetDropSolidsLeadTime { get; set; }
+        public Func<object, double> GetDropSolidsTwrPct { get; set; }
+        public Action<object, double> SetDropSolidsTwrPct { get; set; }
 
         // Clamp AutoStage Thrust (EditableDouble ClampAutoStageThrustPct)
         public Func<object, double> GetClampAutoStageThrustPct { get; set; }
@@ -539,9 +507,7 @@ namespace kOS.MechJeb2.Addon.Wrapeers
         private (Func<object, T> get, Action<object, T> set)
             BindEditable<T>(object settings, string fieldName)
         {
-            var fieldCtx = Reflect.On(settings).Field(fieldName);
-
-            var getterObj = fieldCtx.AsGetter<object>();
+            var getterObj = RuntimeBinding.Getter<object>(settings, fieldName);
             var getterDouble = Reflect.On(getterObj(settings))
                 .Property(Constants.EditableDoubleValueName)
                 .AsGetter<T>();

@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using System.Linq;
+using kOS.MechJeb2.Addon.Utils;
 using kOS.MechJeb2.Addon.Core;
 using kOS.MechJeb2.Addon.Wrapeers;
 
@@ -20,24 +20,39 @@ namespace kOS.MechJeb2.Addon
                 { WrapperTypes.Planner, new MechJebManeuverPlannerWrapper() },
                 { WrapperTypes.Node, new MechJebNodeExecutorWrapper() },
             };
-            foreach (var baseWrapper in _wrappers)
-            {
-                baseWrapper.Value.Initialize();
-            }
+            _wrappers.Add(WrapperTypes.Psg,
+                new MechJebPsgWrapper(((MechJebAscentWrapper)_wrappers[WrapperTypes.Ascent]).Control,
+                    () => BaseWrapper.CurrentCore));
         }
 
         private static MechJebController _instance;
 
         public static MechJebController Instance => _instance ??= new MechJebController();
 
-        public bool IsAvailable => _wrappers.All(w => w.Value.Initialized);
+        public bool IsAvailable
+        {
+            get
+            {
+                var core = BaseWrapper.CurrentCore;
+                return core != null && RuntimeBinding.Read<bool>(core, "running");
+            }
+        }
 
-        public MechJebCoreWrapper Core => _wrappers[WrapperTypes.Core] as MechJebCoreWrapper;
-        public MechJebAscentWrapper AscentWrapper => _wrappers[WrapperTypes.Ascent] as MechJebAscentWrapper;
-        public VesselStateWrapper VesselState => _wrappers[WrapperTypes.Vessel] as VesselStateWrapper;
-        public MechJebInfoItemsWrapper InfoItems => _wrappers[WrapperTypes.Info] as MechJebInfoItemsWrapper;
-        public MechJebManeuverPlannerWrapper ManeuverPlanner => _wrappers[WrapperTypes.Planner] as MechJebManeuverPlannerWrapper;
-        public MechJebNodeExecutorWrapper NodeExecutor => _wrappers[WrapperTypes.Node] as MechJebNodeExecutorWrapper;
+        private T GetWrapper<T>(WrapperTypes kind) where T : class, IBaseWrapper
+        {
+            var wrapper = (T)_wrappers[kind];
+            wrapper.Initialize();
+            return wrapper;
+        }
+
+        public MechJebPsgWrapper Psg => GetWrapper<MechJebPsgWrapper>(WrapperTypes.Psg);
+
+        public MechJebCoreWrapper Core => GetWrapper<MechJebCoreWrapper>(WrapperTypes.Core);
+        public MechJebAscentWrapper AscentWrapper => GetWrapper<MechJebAscentWrapper>(WrapperTypes.Ascent);
+        public VesselStateWrapper VesselState => GetWrapper<VesselStateWrapper>(WrapperTypes.Vessel);
+        public MechJebInfoItemsWrapper InfoItems => GetWrapper<MechJebInfoItemsWrapper>(WrapperTypes.Info);
+        public MechJebManeuverPlannerWrapper ManeuverPlanner => GetWrapper<MechJebManeuverPlannerWrapper>(WrapperTypes.Planner);
+        public MechJebNodeExecutorWrapper NodeExecutor => GetWrapper<MechJebNodeExecutorWrapper>(WrapperTypes.Node);
     }
 
     internal enum WrapperTypes
@@ -47,6 +62,7 @@ namespace kOS.MechJeb2.Addon
         Ascent,
         Core,
         Planner,
-        Node
+        Node,
+        Psg
     }
 }
