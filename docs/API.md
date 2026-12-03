@@ -307,8 +307,12 @@ Numeric results are raw method values, not the GUI's automatically prefixed disp
 
 These are native current-stage/total Info Items. For indexed fuel-flow segment data and freshness timestamps, use [STAGESTATS](StageStats.md); its lookup index is not a KSP inverse-stage number.
 
+`STAGEDELTAVVAC`, `STAGEDELTAVATM` and `STAGEDELTAVATMVAC` now validate the shared freshness barrier before reading the native current-segment data. They raise a descriptive kOS error while statistics are unavailable or invalidated instead of returning a misleading zero. This also applies to their aliases. Other total delta-v and burn-time Info Items retain native behavior.
+
 | Suffix | Alias | Type | Description |
 | --------------------- | ---------- | --- | -------------------------------------------- |
+| `STAGEDVREADY` | — | Boolean | Poll/request both simulations; true when snapshots pass the shared vessel/stage freshness barrier |
+| `REFRESHSTAGEDV()` | — | Function → Boolean | Reset that barrier and request new snapshots; true acknowledges the request, not completion |
 | `STAGEDELTAVVAC` | `SDV` | Number | Native stage delta-v in vacuum (m/s) |
 | `STAGEDELTAVATM` | `SDVATM` | Number | Native stage delta-v at atmospheric conditions (m/s) |
 | `STAGEDELTAVATMVAC` | `SDVSTR` | String | Combined/Formatted stage ΔV atm/vac |
@@ -326,7 +330,11 @@ set info to addons:mj:info.
 
 print "Surface TWR:    " + info:SURFACETWR.
 print "Total DV (vac): " + info:TOTALDVVAC.
-print "Stage DV (vac): " + info:STAGEDELTAVVAC.
+if info:stagedvready {
+    print "Stage DV (vac): " + info:stagedeltavvac.
+} else {
+    print "Stage delta-v is pending.".
+}
 print "Target dist:    " + info:TARGETDISTANCE.
 print "Biome:          " + info:CURRENTBIOME.
 ```

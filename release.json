@@ -76,6 +76,10 @@
     {
       "source": "docs/StageStats.md",
       "destination": "GameData/kOS.MechJeb2.Addon/docs/StageStats.md"
+    },
+    {
+      "source": "Examples/StageDeltaV.ks",
+      "destination": "GameData/kOS.MechJeb2.Addon/Examples/StageDeltaV.ks"
     }
   ]
 }

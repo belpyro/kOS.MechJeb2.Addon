@@ -26,6 +26,7 @@ Validation runs outside KSP on macOS/Mono using copied installed managed DLLs. N
 - Ascent mode changes synchronize the native GUI PSG settings flag, including same-mode requests, while preserving active-ascent guards and ownership.
 - Maneuver planning adds orbital/rendezvous operations and explicit timing; see [Maneuver planner](ManeuverPlanner.md). Time-reference availability is operation-specific.
 - `STAGESTATS` exposes fuel-flow segment indices and live views of asynchronous simulation results; see [Stage statistics](StageStats.md). Segment indices are not inverse-stage numbers.
+- `INFO:STAGEDELTAVVAC` / `SDV`, `STAGEDELTAVATM` / `SDVATM` and `STAGEDELTAVATMVAC` / `SDVSTR` now reject unavailable/stale snapshots with a kOS error. Poll `INFO:STAGEDVREADY` or `STAGESTATS:READY` first, and request a refresh after intentional staging. This replaces the old ambiguous zero behavior from [issue #15](https://github.com/belpyro/kOS.MechJeb2.Addon/issues/15); scripts need the readiness pattern in [Stage statistics](StageStats.md#readiness-after-staging-issue-15).
 
 MechJeb also has its own native kOS integration in this development build. This project's entry point remains `ADDONS:MJ`; its suffixes and ownership rules are documented here. They are not interchangeable with another addon's namespace.
 

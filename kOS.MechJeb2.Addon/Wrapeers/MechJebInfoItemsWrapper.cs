@@ -13,7 +13,9 @@ namespace kOS.MechJeb2.Addon.Wrapeers
     public sealed class MechJebInfoItemsWrapper : BaseWrapper, IMechJebInfoItemsWrapper
     {
         public MechJebInfoItemsWrapper() : this(null) { }
-        public MechJebInfoItemsWrapper(Func<object> coreProvider) : base(coreProvider) { }
+        private readonly StageStatsMonitor _stageStats;
+        public MechJebInfoItemsWrapper(Func<object> coreProvider) : this(coreProvider, StageStatsMonitor.Shared) { }
+        internal MechJebInfoItemsWrapper(Func<object> coreProvider, StageStatsMonitor stageStats) : base(coreProvider) { _stageStats = stageStats; }
         // Maneuver node / orbit misc
         public Func<object, string> NextManeuverNodeBurnTime { get; internal set; }
         public Func<object, string> TimeToManeuverNode { get; internal set; }
@@ -150,6 +152,9 @@ namespace kOS.MechJeb2.Addon.Wrapeers
         protected override void BindObject()
         {
             BindInfoItems(Module.GetType());
+            StageDeltaVVacuum = _ => _stageStats.DeltaV(MasterMechJeb, true);
+            StageDeltaVAtmosphere = _ => _stageStats.DeltaV(MasterMechJeb, false);
+            StageDeltaVAtmosphereAndVac = _ => _stageStats.DeltaVPair(MasterMechJeb);
             AtmosphericDrag = module => RuntimeBinding.Read<double>(RuntimeBinding.Read<object>(module, "VesselState"), "DragForce");
             DragCoefficient = module => RuntimeBinding.Read<double>(RuntimeBinding.Read<object>(module, "VesselState"), "DragCoefficient");
             TimeToImpact = _ => "Unavailable: this MechJeb build does not expose a time-to-impact info item.";
@@ -158,6 +163,13 @@ namespace kOS.MechJeb2.Addon.Wrapeers
 
         protected override void InitializeSuffixes()
         {
+            AddSuffix("STAGEDVREADY", new NoArgsSuffix<BooleanValue>(() => _stageStats.Ready(MasterMechJeb),
+                "True after both stage simulations publish snapshots newer than the latest observed stage change or explicit refresh"));
+            AddSuffix("REFRESHSTAGEDV", new NoArgsSuffix<BooleanValue>(() =>
+            {
+                _stageStats.Refresh(MasterMechJeb);
+                return true;
+            }, "Request a fresh stage delta-v snapshot; wait for STAGEDVREADY before reading it"));
             var getModule = new Func<object>(() => Module);
 
             // ===== Maneuver / Node =====

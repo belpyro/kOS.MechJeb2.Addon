@@ -36,9 +36,13 @@ namespace kOS.MechJeb2.Addon.Wrapeers
         internal IReadOnlyList<FuelStatsAccessor> Accessors { get; private set; }
 
         private readonly Func<Vector3d, Vector3d> _worldRotation;
-        public MechJebStageStatsWrapper(Func<object> coreProvider = null, Func<Vector3d, Vector3d> worldRotation = null) : base(coreProvider)
+        private readonly StageStatsMonitor _stageStats;
+        public MechJebStageStatsWrapper(Func<object> coreProvider = null, Func<Vector3d, Vector3d> worldRotation = null)
+            : this(coreProvider, worldRotation, StageStatsMonitor.Shared) { }
+        internal MechJebStageStatsWrapper(Func<object> coreProvider, Func<Vector3d, Vector3d> worldRotation, StageStatsMonitor stageStats) : base(coreProvider)
         {
             _worldRotation = worldRotation;
+            _stageStats = stageStats;
         }
         private object Module => RuntimeBinding.Read<object>(MasterMechJeb, "StageStats")
             ?? throw new KOSException("MechJeb stage statistics are unavailable.");
@@ -85,6 +89,13 @@ namespace kOS.MechJeb2.Addon.Wrapeers
 
         protected override void InitializeSuffixes()
         {
+            AddSuffix("READY", new NoArgsSuffix<BooleanValue>(() => _stageStats.Ready(MasterMechJeb),
+                "Both stage simulations have snapshots newer than the latest observed stage change or explicit refresh"));
+            AddSuffix("REFRESH", new NoArgsSuffix<BooleanValue>(() =>
+            {
+                _stageStats.Refresh(MasterMechJeb);
+                return true;
+            }, "Request fresh stage snapshots; this is asynchronous and READY must be checked afterwards"));
             AddSuffix("STAGEDELTAV",
                 new OneArgsSuffix<FuelStatsPairValue, ScalarValue>(
                     GetStage,

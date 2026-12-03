@@ -29,6 +29,8 @@ if mjAddon:available {
 
 This example reads status. [Examples/Status.ks](Examples/Status.ks) also guards PSG solution telemetry before reading it. [PsgAscent.ks](Examples/PsgAscent.ks) and [SmartAss.ks](Examples/SmartAss.ks) demonstrate configuration and explicit engagement options.
 
+For stage delta-v, first poll `ADDONS:MJ:INFO:STAGEDVREADY`. After intentional staging, call `REFRESHSTAGEDV()` and wait for readiness; pending data raises a clear error instead of appearing as zero. See [Stage statistics](docs/StageStats.md#readiness-after-staging-issue-15) and [StageDeltaV.ks](Examples/StageDeltaV.ks).
+
 ## API
 
 | `ADDONS:MJ` suffix | Purpose |

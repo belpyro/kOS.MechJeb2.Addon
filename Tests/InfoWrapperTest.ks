@@ -84,10 +84,18 @@ PRINT "-------------------------------".
 // -----------------------------------------------------------------------------
 PRINT "TEST: stage and total ΔV".
 
-SET stageVac TO info:STAGEDELTAVVAC.
+LOCAL mjStatsDeadline IS TIME:SECONDS + 10.
+UNTIL info:STAGEDVREADY OR TIME:SECONDS >= mjStatsDeadline {
+    WAIT 0.
+}
+IF info:STAGEDVREADY {
+    LOCAL mjStageVac IS info:STAGEDELTAVVAC.
+    ASSERT_TRUE("STAGEDELTAVVAC >= 0", mjStageVac >= 0).
+} ELSE {
+    ASSERT_TRUE("Stage statistics ready before timeout", FALSE).
+}
 SET totalVac TO info:TOTALDVVAC.
 
-ASSERT_TRUE("STAGEDELTAVVAC >= 0", stageVac >= 0).
 ASSERT_TRUE("TOTALDVVAC >= 0", totalVac >= 0).
 
 PRINT "ΔV tests done.".

@@ -2,6 +2,7 @@
 
 ## 0.0.5
 
+- Address issue #15's stale/absent stage-delta-v race with shared `INFO:STAGEDVREADY` / `STAGESTATS:READY` and explicit refresh functions. Guarded INFO stage values reject unavailable data instead of reporting a false zero; existing staging scripts need a readiness check. Add delayed-publication regression tests and a timeout example. Vehicle-specific native calculation failures still require separate live validation.
 - Target KSP 1.12.5, kOS 1.6.0.1 and MechJeb 2.16.0.0 Dev #2128.
 - Add PSG ascent controls and telemetry through `PSG`, `PVG` and `PSGASCENT`.
 - Add SmartASS targets, surface angles, advanced pointing, smoothing and state through `SMARTASS` and `SMARTACS`.

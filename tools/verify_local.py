@@ -104,6 +104,7 @@ def main():
     suites = {"ManagedTests": ["ManagedTests.cs"], "SmartAssTests": ["ManagedTests.cs", "SmartAssTests.cs"],
               "IntegrationTests": ["ManagedTests.cs", "SmartAssTests.cs", "IntegrationTests.cs"],
               "PullRequestTests": ["ManagedTests.cs", "SmartAssTests.cs", "IntegrationTests.cs", "PullRequestTests.cs"],
+              "Issue15Tests": ["ManagedTests.cs", "SmartAssTests.cs", "IntegrationTests.cs", "Issue15Tests.cs"],
               "InstalledApiTests": ["InstalledApiTests.cs"]}
     for suite, filenames in suites.items():
         executable = builds / (suite + ".exe")

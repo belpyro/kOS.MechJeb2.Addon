@@ -4,6 +4,8 @@
 
 | Suffix | Result |
 |---|---|
+| `READY` | Both snapshots pass the current vessel/stage freshness barrier; reading polls/requests native updates |
+| `REFRESH()` | Reset the shared freshness barrier and request new snapshots; returns true before completion |
 | `STAGECOUNT` | Number of segment indices available in both result lists |
 | `STAGEDELTAV(index)` | FuelStats pair for a zero-based fuel-flow segment index |
 | `VACT`, `ATMOT` | Universal time of each simulation's input snapshot |
@@ -13,7 +15,34 @@
 
 `ADDONS:MJ:STAGEDELTAV(index)` is a shortcut to the same lookup. An index must be a finite non-negative integer within both result lists; otherwise the call raises a kOS error. `STAGECOUNT` can be zero while results are unavailable. Check timestamps and retry later when freshness matters.
 
+A zero segment count alone does not distinguish failure from a successfully completed empty run. `READY` can be true for the latter; there is then no valid segment index, while the guarded INFO current-stage delta-v is zero.
+
 Vector conversion matches MechJeb's `.xzy` swizzle followed by the current Planetarium world rotation. These are native simulation vectors in world axes; they do not apply kOS's ship-relative position origin. Position snapshots should not be treated as `SHIP:POSITION`.
+
+## Readiness after staging (issue #15)
+
+The monitor shared with `INFO` starts a freshness barrier on first use and invalidates it when the authoritative active stage number, vessel identity or native rebuild flag changes, or universal time rewinds. It also invalidates data when the vessel's stage cache diverges from or resynchronizes with the active StageManager value, because MechJeb builds its simulation from that cache. `REFRESH()` and `INFO:REFRESHSTAGEDV()` explicitly reset the barrier. The stage cache must be synchronized, both result lists must be available, the native rebuild/failure flags must be clear, and both snapshot times must be finite, equal and strictly newer than the barrier. A late result from a pre-stage job, including a same-tick snapshot, is rejected.
+
+This does not make the simulation synchronous. `READY` / `INFO:STAGEDVREADY` request updates without blocking KSP. They may stay false while a job is pending or failing. An already accepted same-stage snapshot can remain ready while the next periodic simulation runs; inspect `VACT` and `ATMOT` when you need an age limit, or explicitly refresh to require newer data.
+
+The barrier is shared by INFO, STAGESTATS and scripts using the same active core. One reader's explicit refresh makes the other readers wait for newer data too.
+
+The guarded INFO stage-delta-v suffixes raise a kOS error while not ready. They no longer turn an absent result into zero. Existing scripts that immediately read stage delta-v must add a readiness check. Raw FuelStats views and timestamps remain accessible for inspection and can still describe an older snapshot; adding readiness does not freeze those views.
+
+After intentionally activating a stage, explicitly request a fresh result before testing its delta-v:
+
+```ks
+// Activates one stage. Run only where staging is intended.
+local mjStageInfo is addons:mj:info.
+stage.
+mjStageInfo:refreshstagedv().
+wait until mjStageInfo:stagedvready.
+print "Fresh stage delta-v: " + mjStageInfo:stagedeltavvac.
+```
+
+[Examples/StageDeltaV.ks](../Examples/StageDeltaV.ks) adds a timeout and performs no staging by default. Passing true activates one stage and reports fresh delta-v; it never automatically activates a second stage. If another controller changes staging or a simulation fails between a readiness check and a numeric read, the getter rechecks and reports an error. Coordinate such changes with the script.
+
+Zero is accepted when returned by a valid fresh native snapshot, including a successfully completed empty simulation. The native failure flag distinguishes that case from a failed simulation which cleared its lists. It remains a native prediction, not proof of actual fuel exhaustion or engine flameout. This fix addresses the asynchronous missing/stale-result race; it does not claim to repair every vehicle-specific zero-delta-v calculation reported in the issue's comments.
 
 ## Fuel-flow segments and values
 
@@ -49,4 +78,4 @@ if mjSegmentCount > 0 {
 }
 ```
 
-Tests use the installed MechJebLib FuelStats type and managed module fixtures to check field/property coverage, indexing, update requests, vector conversion and changed cores. Live simulation completion and in-game vector alignment have not been tested by this suite.
+Tests use the installed MechJebLib FuelStats type and managed module fixtures to check field/property coverage, indexing, update requests, vector conversion and changed cores. `Issue15Tests` also checks delayed publication, stale zero/positive values, same-tick staging, shared refresh, failed/partial results and clock rewind. Live RP-1 staging and in-game vector alignment have not been tested by this suite.

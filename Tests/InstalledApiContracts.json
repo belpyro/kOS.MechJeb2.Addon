@@ -1380,5 +1380,38 @@
     "access": "getter",
     "valueType": "double",
     "assembly": "MechJebLib.dll"
+  },
+  {
+    "owner": "MuMech.MechJebModuleStageStats",
+    "name": "_vesselModified",
+    "access": "getter",
+    "valueType": "bool"
+  },
+  {
+    "owner": "KSP.UI.Screens.StageManager",
+    "name": "get_CurrentStage",
+    "access": "method",
+    "valueType": "int",
+    "assembly": "Assembly-CSharp.dll"
+  },
+  {
+    "owner": "Planetarium",
+    "name": "GetUniversalTime",
+    "access": "method",
+    "valueType": "double",
+    "assembly": "Assembly-CSharp.dll"
+  },
+  {
+    "owner": "Vessel",
+    "name": "currentStage",
+    "access": "getter",
+    "valueType": "int",
+    "assembly": "Assembly-CSharp.dll"
+  },
+  {
+    "owner": "MuMech.MechJebModuleStageStats",
+    "name": "_lastFailure",
+    "access": "getter",
+    "valueType": "string"
   }
 ]
