@@ -6,6 +6,11 @@ using kOS.Safe.Exceptions;
 
 namespace kOS.MechJeb2.Addon.Utils
 {
+    internal sealed class MissingMechJebMemberException : KOSException
+    {
+        public MissingMechJebMemberException(string message) : base(message) { }
+    }
+
     // Resolve metadata once per runtime type. Accessors never capture vessel/module instances.
     public static class RuntimeBinding
     {
@@ -20,7 +25,7 @@ namespace kOS.MechJeb2.Addon.Utils
             return Members.GetOrAdd(Tuple.Create(target.GetType(), name.ToUpperInvariant()), key =>
             {
                 var member = (MemberInfo)key.Item1.GetField(name, Flags) ?? key.Item1.GetProperty(name, Flags);
-                return member ?? throw new KOSException("Unsupported MechJeb API: " + key.Item1.FullName + "." + name);
+                return member ?? throw new MissingMechJebMemberException("Unsupported MechJeb API: " + key.Item1.FullName + "." + name);
             });
         }
 

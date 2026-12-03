@@ -506,17 +506,13 @@ namespace kOS.MechJeb2.Addon.Wrapeers
         //Helpers
         private (Func<object, T> get, Action<object, T> set)
             BindEditable<T>(object settings, string fieldName)
-        {
-            var getterObj = RuntimeBinding.Getter<object>(settings, fieldName);
-            var getterDouble = Reflect.On(getterObj(settings))
-                .Property(Constants.EditableDoubleValueName)
-                .AsGetter<T>();
-
-            var setVal = Reflect.On(getterObj(settings))
-                .Property(Constants.EditableDoubleValueName)
-                .AsSetter<T>();
-
-            return (ctx => getterDouble(getterObj(ctx)), (ctx, val) => setVal(getterObj(ctx), val));
-        }
+            => BindOrMissing<(Func<object, T>, Action<object, T>)>(settings, fieldName, () =>
+            {
+                var getter = RuntimeBinding.Getter<object>(settings, fieldName);
+                var editable = getter(settings);
+                var getValue = Reflect.On(editable).Property(Constants.EditableDoubleValueName).AsGetter<T>();
+                var setValue = Reflect.On(editable).Property(Constants.EditableDoubleValueName).AsSetter<T>();
+                return (context => getValue(getter(context)), (context, value) => setValue(getter(context), value));
+            }, error => (_ => throw new KOSException(error), (_, __) => throw new KOSException(error)));
     }
 }

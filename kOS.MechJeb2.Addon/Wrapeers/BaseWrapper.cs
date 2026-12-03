@@ -90,6 +90,18 @@ namespace kOS.MechJeb2.Addon.Wrapeers
         protected MemberBinder Member(object target, string name)
             => new MemberBinder(target, name);
 
+        // Preserve unrelated suffixes when an optional native member is absent. Never return fabricated values.
+        protected static TResult BindOrMissing<TResult>(object target, string name, Func<TResult> bind, Func<string, TResult> missing)
+        {
+            try { return bind(); }
+            catch (Exception exception) when (exception is MissingMemberException || exception is MissingMechJebMemberException)
+            {
+                var member = target.GetType().FullName + "." + name;
+                SafeHouse.Logger?.LogWarning(member + " is unavailable; dependent suffixes will report an error when used.");
+                return missing(member + " is not available in the installed MechJeb version.");
+            }
+        }
+
         protected class MemberBinder
         {
             private readonly object _target;
@@ -102,16 +114,19 @@ namespace kOS.MechJeb2.Addon.Wrapeers
             }
 
             public Func<object, T> GetField<T>()
-                => RuntimeBinding.Getter<T>(_target, _name);
+                => BindOrMissing(_target, _name, () => RuntimeBinding.Getter<T>(_target, _name), Getter<T>);
 
             public Action<object, T> SetField<T>()
-                => RuntimeBinding.Setter<T>(_target, _name);
+                => BindOrMissing(_target, _name, () => RuntimeBinding.Setter<T>(_target, _name), Setter<T>);
 
             public Func<object, T> GetProp<T>()
-                => Reflect.On(_target).Property(_name).AsGetter<T>();
+                => BindOrMissing(_target, _name, () => Reflect.On(_target).Property(_name).AsGetter<T>(), Getter<T>);
+
+            private static Func<object, T> Getter<T>(string error) => _ => throw new KOSException(error);
+            private static Action<object, T> Setter<T>(string error) => (_, __) => throw new KOSException(error);
 
             public Action<object, T> SetProp<T>()
-                => Reflect.On(_target).Property(_name).AsSetter<T>();
+                => BindOrMissing(_target, _name, () => Reflect.On(_target).Property(_name).AsSetter<T>(), Setter<T>);
         }
     }
 }
